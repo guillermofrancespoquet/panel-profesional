@@ -530,6 +530,42 @@ body.dark-mode .ana-ce.bajo{color:#8DB8E8}
   #suplBody>.note,#formsBody>.card{grid-column:1/-1}
 }
 
+/* ═══ FIRMA Y VIDA (dic 2026): hélice de marca en los banners, camel para los logros, «Hoy en tu plan» y «Tu camino» ═══ */
+:root{--helix:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20300%27%3E%3Cg%20fill=%27none%27%20stroke=%27%23d9b88c%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M50.0%200%20L59.3%206%20L67.6%2012%20L74.3%2018%20L78.5%2024%20L80.0%2030%20L78.5%2036%20L74.3%2042%20L67.6%2048%20L59.3%2054%20L50.0%2060%20L40.7%2066%20L32.4%2072%20L25.7%2078%20L21.5%2084%20L20.0%2090%20L21.5%2096%20L25.7%20102%20L32.4%20108%20L40.7%20114%20L50.0%20120%20L59.3%20126%20L67.6%20132%20L74.3%20138%20L78.5%20144%20L80.0%20150%20L78.5%20156%20L74.3%20162%20L67.6%20168%20L59.3%20174%20L50.0%20180%20L40.7%20186%20L32.4%20192%20L25.7%20198%20L21.5%20204%20L20.0%20210%20L21.5%20216%20L25.7%20222%20L32.4%20228%20L40.7%20234%20L50.0%20240%20L59.3%20246%20L67.6%20252%20L74.3%20258%20L78.5%20264%20L80.0%20270%20L78.5%20276%20L74.3%20282%20L67.6%20288%20L59.3%20294%20L50.0%20300%27%20stroke-width=%272.2%27/%3E%3Cpath%20d=%27M50.0%200%20L40.7%206%20L32.4%2012%20L25.7%2018%20L21.5%2024%20L20.0%2030%20L21.5%2036%20L25.7%2042%20L32.4%2048%20L40.7%2054%20L50.0%2060%20L59.3%2066%20L67.6%2072%20L74.3%2078%20L78.5%2084%20L80.0%2090%20L78.5%2096%20L74.3%20102%20L67.6%20108%20L59.3%20114%20L50.0%20120%20L40.7%20126%20L32.4%20132%20L25.7%20138%20L21.5%20144%20L20.0%20150%20L21.5%20156%20L25.7%20162%20L32.4%20168%20L40.7%20174%20L50.0%20180%20L59.3%20186%20L67.6%20192%20L74.3%20198%20L78.5%20204%20L80.0%20210%20L78.5%20216%20L74.3%20222%20L67.6%20228%20L59.3%20234%20L50.0%20240%20L40.7%20246%20L32.4%20252%20L25.7%20258%20L21.5%20264%20L20.0%20270%20L21.5%20276%20L25.7%20282%20L32.4%20288%20L40.7%20294%20L50.0%20300%27%20stroke-width=%272.2%27/%3E%3Cpath%20d=%27M50.0%200%20L50.0%200%20M67.6%2012%20L32.4%2012%20M78.5%2024%20L21.5%2024%20M78.5%2036%20L21.5%2036%20M67.6%2048%20L32.4%2048%20M50.0%2060%20L50.0%2060%20M32.4%2072%20L67.6%2072%20M21.5%2084%20L78.5%2084%20M21.5%2096%20L78.5%2096%20M32.4%20108%20L67.6%20108%20M50.0%20120%20L50.0%20120%20M67.6%20132%20L32.4%20132%20M78.5%20144%20L21.5%20144%20M78.5%20156%20L21.5%20156%20M67.6%20168%20L32.4%20168%20M50.0%20180%20L50.0%20180%20M32.4%20192%20L67.6%20192%20M21.5%20204%20L78.5%20204%20M21.5%20216%20L78.5%20216%20M32.4%20228%20L67.6%20228%20M50.0%20240%20L50.0%20240%20M67.6%20252%20L32.4%20252%20M78.5%20264%20L21.5%20264%20M78.5%20276%20L21.5%20276%20M67.6%20288%20L32.4%20288%20M50.0%20300%20L50.0%20300%27%20stroke-width=%271.3%27%20opacity=%27.7%27/%3E%3C/g%3E%3C/svg%3E");--logro:#B8956A;--logro-l:#d9b88c}
+.rev-card,.nota-card,.obj-card{position:relative;isolation:isolate}
+.rev-card::before,.nota-card::before,.obj-card::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--helix) no-repeat right 20px center/auto 150%;opacity:.1;pointer-events:none}
+@keyframes nlDraw{to{stroke-dashoffset:0}}
+@keyframes nlPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@keyframes nlBurst{0%{transform:translate(0,0) scale(.6);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.serie path.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:nlDraw 1s .15s ease forwards}
+#vhome.active .hoy-card,#vhome.active .camino-card,#vhome.active .logros{animation:rise .5s ease both}
+.logros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.logro{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:16px;background:rgba(184,149,106,.14);border:.5px solid rgba(184,149,106,.55);color:#7A5A38;font-size:12px;font-weight:600;white-space:nowrap}
+.logro svg{color:var(--logro);flex:none}
+.hoy-card,.camino-card{display:block;width:100%;text-align:left;background:var(--sf);border:.5px solid var(--bdm);border-radius:16px;padding:1rem 1.15rem;margin-bottom:12px;box-shadow:0 2px 10px rgba(4,52,44,.05);color:inherit;font:inherit;cursor:pointer}
+.hoy-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g500);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.hoy-ahora{display:flex;align-items:center;gap:12px}
+.hoy-hora{flex:none;min-width:64px;height:52px;padding:0 10px;border-radius:14px;background:linear-gradient(135deg,#04342C,#1f4d5e);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 .5px rgba(217,184,140,.5)}
+.hoy-hora small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--logro-l);margin-top:1px}
+.hoy-t{flex:1;min-width:0}
+.hoy-n{font-size:15px;font-weight:600;line-height:1.3}
+.hoy-s{font-size:12px;color:var(--g500);margin-top:2px;line-height:1.4}
+.hoy-resto{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:.5px solid var(--bd)}
+.hoy-chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:13px;background:var(--g100);color:var(--g600);font-size:12px;font-weight:500}
+.hoy-chip.ok{background:var(--t50);color:var(--t800)}
+.hoy-chip svg{flex:none}
+.camino-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--bd);border:.5px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:6px}
+.camino-g>div{background:var(--sf);padding:10px 12px;min-width:0}
+.camino-g .l{font-size:12px;color:var(--g500)}
+.camino-g .v{font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
+.camino-g .d{font-size:12px;color:var(--g500);margin-top:2px}
+.camino-sub{font-size:12px;color:var(--g500);margin-top:8px}
+.celeb{position:fixed;left:50%;top:38%;width:0;height:0;z-index:2000;pointer-events:none}
+.celeb i{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:2px;animation:nlBurst 1.4s ease-out forwards}
+body.dark-mode .logro{color:#E6C99F;background:rgba(184,149,106,.16)}
+@media(min-width:820px){#vhome .hoy-card,#vhome .camino-card{max-width:none}}
+@media (prefers-reduced-motion:reduce){#vhome.active .hoy-card,#vhome.active .camino-card,#vhome.active .logros{animation:none}.serie path.ln{animation:none;stroke-dasharray:none;stroke-dashoffset:0}.celeb{display:none}}
+
 /* Reacciones a las comidas, pregunta propia del seguimiento y plan sin conexión */
 .mnv-rx{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .mnv-rxb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:.5px solid var(--bdm);background:var(--sf);color:var(--g700);font:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation}
@@ -676,6 +712,9 @@ body.dark-mode .ana-ce.bajo{color:#8DB8E8}
     </div>
   </div>
   <div id="objWrap"></div>
+  <div id="logrosWrap"></div>
+  <div id="hoyPlan"></div>
+  <div id="caminoWrap"></div>
   <div class="home-sep"><span>Tu espacio</span></div>
   <div class="tiles" id="tiles">
   <button class="tile" onclick="abrirDatos()">
@@ -1025,7 +1064,7 @@ async function entrar(){
   show('vload');
   // Las peticiones opcionales salen a la vez que la ficha (antes iban una detrás de otra: 5 viajes seguidos). Si fallan, simplemente no salen sus tarjetas.
   const opc=fn=>rpc(fn).catch(()=>null);
-  const pCons=opc('cliente_consentimientos'), pPl=opc('cliente_mis_planes'), pDd=opc('cliente_mis_comidas'), pMm=opc('cliente_mi_menu'), pSu=opc('cliente_mi_suplementacion'), pOb=opc('cliente_mis_objetivos').then(l=>Array.isArray(l)?l:opc('cliente_mi_objetivo').then(o=>o&&typeof o==='object'&&o.objetivo!=null?[o]:[])), pRx=opc('cliente_mis_reacciones'), pPg=opc('cliente_mi_pregunta'), pMa=opc('cliente_mis_archivos');
+  const pVa=opc('cliente_mis_valoraciones'), pSg=opc('cliente_mis_seguimientos'), pCons=opc('cliente_consentimientos'), pPl=opc('cliente_mis_planes'), pDd=opc('cliente_mis_comidas'), pMm=opc('cliente_mi_menu'), pSu=opc('cliente_mi_suplementacion'), pOb=opc('cliente_mis_objetivos').then(l=>Array.isArray(l)?l:opc('cliente_mi_objetivo').then(o=>o&&typeof o==='object'&&o.objetivo!=null?[o]:[])), pRx=opc('cliente_mis_reacciones'), pPg=opc('cliente_mi_pregunta'), pMa=opc('cliente_mis_archivos');
   try{
     FICHA=await rpc('cliente_mi_ficha');
   }catch(e){
@@ -1042,7 +1081,8 @@ async function entrar(){
   $('hello').textContent=nombre?(saludo+', '+nombre):saludo;
   $('helloK').textContent=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Madrid'});
   $('helloSub').textContent=[FICHA.deporte,FICHA.objetivo].filter(Boolean).join(' · ')||'Aquí tienes tu información.';
-  const [pl,dd,mm,su,ob,ma,rx,pg]=await Promise.all([pPl,pDd,pMm,pSu,pOb,pMa,pRx,pPg]);
+  const [pl,dd,mm,su,ob,ma,rx,pg,va0,sg0]=await Promise.all([pPl,pDd,pMm,pSu,pOb,pMa,pRx,pPg,pVa,pSg]);
+  HOME_VALS=Array.isArray(va0)?va0:[]; HOME_SEGS=Array.isArray(sg0)?sg0:[];
   REACC=rx&&typeof rx==='object'&&!Array.isArray(rx)?rx:null;   // opcional: sin su SQL no salen los botones «Me gusta»
   PREG=pg&&typeof pg==='object'&&pg.pregunta?pg:null;   // opcional: solo si el profesional le ha puesto una pregunta propia en el seguimiento
   PLANES=Array.isArray(pl)?pl:[];
@@ -1053,7 +1093,7 @@ async function entrar(){
   MATS=(Array.isArray(ma)?ma:[]).filter(esMaterial);   // materiales: guías en PDF que el profesional comparte; sin ninguno, no sale la opción
   SUPL=Array.isArray(su)?su:[];   // opcional: sin su SQL, o sin nada asignado, no sale la opción
   OBJ=Array.isArray(ob)?ob.filter(o=>o&&o.objetivo!=null).slice(0,2):[];   // opcional: sin su SQL, o sin objetivo puesto por el profesional, no sale nada
-  pintarNota(); pintarRevision(); pintarObjetivo(); pintarInstTip(); pintarTileForms(); pintarTileComp(); pintarTileSupl(); pintarTileMat(); pintarTileDia(); pintarMensajeDia(); pintarPush(); $('privLink').style.display=CONS?'block':'none';
+  pintarNota(); pintarRevision(); pintarObjetivo(); pintarLogros(); pintarHoyPlan(); pintarCamino(); pintarInstTip(); pintarTileForms(); pintarTileComp(); pintarTileSupl(); pintarTileMat(); pintarTileDia(); pintarMensajeDia(); pintarPush(); $('privLink').style.display=CONS?'block':'none';
   show('vhome');
   abrirDesdeAviso();
 }
@@ -1096,6 +1136,66 @@ function pintarMensajeDia(){
   }
   el.innerHTML=`<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">${MSG_ICO[ico]}</svg><span>${txt}</span>`;
   el.style.display='inline-flex'; el.onclick=accion; el.disabled=!accion; el.style.cursor=accion?'pointer':'default';
+}
+
+// ═══ Logros, «Hoy en tu plan» y «Tu camino» (inicio) ═══
+let HOME_VALS=[], HOME_SEGS=[];
+const ICO_ESTRELLA='<svg width="14" height="14" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+function celebrar(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const w=document.createElement('div'); w.className='celeb'; w.setAttribute('aria-hidden','true');
+  const cols=['#B8956A','#d9b88c','#1D9E75','#0F6E56','#F4F2ED'];
+  for(let i=0;i<22;i++){ const p=document.createElement('i'), a=Math.random()*Math.PI*2, r=70+Math.random()*130;
+    p.style.cssText='background:'+cols[i%cols.length]+';--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r+40)+'px;animation-delay:'+Math.round(Math.random()*120)+'ms;transform:rotate('+Math.round(Math.random()*90)+'deg)'; w.appendChild(p); }
+  document.body.appendChild(w); setTimeout(()=>w.remove(),1800);
+}
+// Hitos amables: nada de reproches, solo lo conseguido. Se calculan con lo que ya hay (objetivos, seguimientos y valoraciones).
+function pintarLogros(){
+  const w=$('logrosWrap'); if(!w) return; const L=[];
+  (OBJ||[]).filter(o=>o.estado==='cumplido').forEach(()=>L.push('Objetivo conseguido'));
+  const sem=(HOME_SEGS||[]).map(s=>s.semana).filter(Boolean).sort();
+  let racha=sem.length?1:0; for(let i=sem.length-1;i>0;i--){ const d=(new Date(sem[i])-new Date(sem[i-1]))/86400000; if(d===7) racha++; else break; }
+  if(racha>=3) L.push(racha+' semanas seguidas');
+  const vs=(HOME_VALS||[]).map(v=>v.fecha).filter(Boolean).sort();
+  if(vs.length){ const m=Math.floor((Date.now()-new Date(vs[0]+'T00:00:00'))/(30.44*86400000)); if(m>=12) L.push(Math.floor(m/12)===1?'Un año con tu plan':Math.floor(m/12)+' años con tu plan'); else if(m>=1) L.push(m===1?'Primer mes cumplido':m+' meses con tu plan'); }
+  w.innerHTML=L.length?`<div class="logros" role="list" aria-label="Tus logros">${L.map(x=>`<span class="logro" role="listitem">${ICO_ESTRELLA}${esc(x)}</span>`).join('')}</div>`:'';
+  // Un pequeño estallido, solo una vez por objetivo conseguido
+  const ok=(OBJ||[]).find(o=>o.estado==='cumplido');
+  if(ok){ const k='nl_cel_'+(ok.id||ok.tipo||'obj'); try{ if(!localStorage.getItem(k)){ localStorage.setItem(k,'1'); setTimeout(celebrar,700); } }catch(e){} }
+}
+// «Hoy en tu plan»: las comidas de hoy del plan publicado y la que toca ahora
+function hpHora(h){ const m=String(h||'').match(/(\d{1,2})\s*[:.h]\s*(\d{2})?/); return m?(+m[1])*60+(+(m[2]||0)):null; }
+function pintarHoyPlan(){
+  const w=$('hoyPlan'); if(!w) return; w.innerHTML='';
+  const d=MENU_DATA; if(!d||!d.menu||!Array.isArray(d.menu.semanas)||!d.menu.semanas.length) return;
+  const m=d.menu, sid=d.semana_actual&&m.semanas.some(s=>s.id===d.semana_actual)?d.semana_actual:m.semanas[0].id, s=m.semanas.find(x=>x.id===sid);
+  const dow=(()=>{ const x=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'})).getDay(); return x===0?7:x; })();
+  const dia=(s.dias||[]).find(x=>x.dow===dow); if(!dia) return;
+  const ctx=dia.ctx||{}, com=(dia.comidas||[]).slice();
+  const nombre=c=>{ if(c.libre) return c.nombre||'Comida libre'; if(c.nombre) return c.nombre; const r=(m.recetas||[]).find(r=>r.id===c.receta); if(r&&r.nombre) return r.nombre; const ing=(c.ing||[]).map(x=>x.n||x.t).filter(Boolean); return ing.length?ing.slice(0,3).join(', ')+(ing.length>3?'…':''):'Sin detallar'; };
+  const tipo=c=>(MNV_TIPO[c.tipo]||MNV_TIPO.O)[0];
+  if(!com.length){ w.innerHTML=`<button type="button" class="hoy-card" onclick="abrirMenu()"><div class="hoy-k">Hoy en tu plan</div><div class="hoy-n">Hoy no tienes comidas planificadas</div>${ctx.texto?`<div class="hoy-s">${esc(ctx.texto)}</div>`:''}</button>`; return; }
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'})), min=now.getHours()*60+now.getMinutes();
+  const conHora=com.every(c=>hpHora(c.hora)!=null);
+  if(conHora) com.sort((a,b)=>hpHora(a.hora)-hpHora(b.hora));
+  let idx=conHora?com.findIndex(c=>hpHora(c.hora)+45>=min):0; // pasada la hora +45 min se da por hecha
+  const hecho=conHora&&idx===-1; if(hecho) idx=com.length-1;
+  const c=com[idx];
+  const cab=hecho?'Ya has pasado por todas las comidas de hoy':conHora?(hpHora(c.hora)<=min+15?'Ahora toca':'Siguiente'):'Tu primera comida';
+  const hora=c.hora?`<div class="hoy-hora">${esc(String(c.hora).replace(/^(\d):/,'0$1:'))}<small>${esc(tipo(c).slice(0,3))}</small></div>`:'';
+  const resto=com.map((x,i)=>{ const pas=conHora&&(hecho||i<idx); return `<span class="hoy-chip${pas?' ok':''}">${pas?'<svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>':''}${esc(tipo(x))}${x.hora?' · '+esc(String(x.hora)):''}</span>`; }).join('');
+  w.innerHTML=`<button type="button" class="hoy-card" onclick="abrirMenu()" aria-label="Hoy en tu plan: ${esc(cab)}, ${esc(nombre(c))}. Abrir el plan"><div class="hoy-k">Hoy en tu plan${ctx.texto?' · '+esc(ctx.texto):''}</div><div class="hoy-ahora">${hora}<div class="hoy-t"><div class="hoy-s" style="margin:0 0 2px">${esc(cab)}</div><div class="hoy-n">${esc(nombre(c))}</div></div></div><div class="hoy-resto">${resto}</div></button>`;
+}
+// «Tu camino»: cómo ha cambiado desde la primera valoración (solo números, sin juicios)
+function pintarCamino(){
+  const w=$('caminoWrap'); if(!w) return; w.innerHTML='';
+  const P=(HOME_VALS||[]).map(punto).filter(p=>p.fecha).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
+  if(P.length<2) return;
+  const a=P[0], z=P[P.length-1];
+  const filas=[['Peso','peso','kg',1],['% grasa','grasa','%',1],['Masa muscular','mm','kg',1]].filter(([,k])=>a[k]!=null&&z[k]!=null&&P.filter(p=>p[k]!=null).length>=2);
+  if(!filas.length) return;
+  const sg=n=>(n>0?'+':n<0?'−':'')+nf(Math.abs(n),1);
+  w.innerHTML=`<button type="button" class="camino-card" onclick="abrirDatos()" aria-label="Tu camino: ver mi composición corporal"><div class="hoy-k">Tu camino</div><div class="camino-g" style="grid-template-columns:repeat(${filas.length},minmax(0,1fr))">${filas.map(([l,k,u])=>`<div><div class="l">${l}</div><div class="v">${nf(z[k],1)}<span style="font-size:12px;font-weight:500;color:var(--g500)"> ${u}</span></div><div class="d">${sg(z[k]-a[k])} ${u==='%'?'pts':u}</div></div>`).join('')}</div><div class="camino-sub">Cambio desde el ${esc(fmtF(String(a.fecha).slice(0,10),true))} · ${P.length} valoraciones</div></button>`;
 }
 function vacioC(svgPath,t,s){ return `<div class="vacio"><span class="vacio-ic" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${svgPath}</svg></span><p class="vacio-t">${t}</p>${s?`<p class="vacio-s">${s}</p>`:''}</div>`; }
 function mostrarSin(t,m){ $('sinTitle').textContent=t; $('sinMsg').textContent=m; show('vsin'); }
@@ -1162,7 +1262,7 @@ function serie(pts,key,color,titulo,unit,dec,rango){
       <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${color}" stop-opacity=".24"/><stop offset="1" style="stop-color:${color}" stop-opacity="0"/></linearGradient></defs>${guias}
       <line x1="${pL}" x2="${W-pR}" y1="${yb}" y2="${yb}" stroke="var(--bdm)" stroke-width=".9"/>
       <path d="${ruta} L${pz[0].toFixed(1)} ${yb} L${P[0][0].toFixed(1)} ${yb} Z" fill="url(#${id})" stroke="none"/>
-      <path d="${ruta}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${puntos}${lab(a,P[0])}${lab(z,pz)}${hits}
+      <path class="ln" pathLength="1" d="${ruta}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${puntos}${lab(a,P[0])}${lab(z,pz)}${hits}
       <text x="${pL}" y="${H-4}" text-anchor="start">${fmtF(a.fecha,true)}</text>
       <text x="${W-pR}" y="${H-4}" text-anchor="end">${fmtF(z.fecha,true)}</text>
     </svg></div>`;

@@ -2183,6 +2183,35 @@ input.inp,select.inp{height:44px;padding-top:0;padding-bottom:0}
 .det-hero .pay-toggle.pending{background:rgba(242,133,131,.16);border-color:rgba(242,133,131,.4);color:#F8C9C7}
 .guion-header{background:linear-gradient(135deg,var(--t900) 0%,#1f4d5e 100%);border-radius:16px}
 
+
+/* ═══ FIRMA Y VIDA (dic 2026): hélice de marca en los banners oscuros, camel para los logros y movimiento discreto ═══ */
+:root{--helix:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20300%27%3E%3Cg%20fill=%27none%27%20stroke=%27%23d9b88c%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M50.0%200%20L59.3%206%20L67.6%2012%20L74.3%2018%20L78.5%2024%20L80.0%2030%20L78.5%2036%20L74.3%2042%20L67.6%2048%20L59.3%2054%20L50.0%2060%20L40.7%2066%20L32.4%2072%20L25.7%2078%20L21.5%2084%20L20.0%2090%20L21.5%2096%20L25.7%20102%20L32.4%20108%20L40.7%20114%20L50.0%20120%20L59.3%20126%20L67.6%20132%20L74.3%20138%20L78.5%20144%20L80.0%20150%20L78.5%20156%20L74.3%20162%20L67.6%20168%20L59.3%20174%20L50.0%20180%20L40.7%20186%20L32.4%20192%20L25.7%20198%20L21.5%20204%20L20.0%20210%20L21.5%20216%20L25.7%20222%20L32.4%20228%20L40.7%20234%20L50.0%20240%20L59.3%20246%20L67.6%20252%20L74.3%20258%20L78.5%20264%20L80.0%20270%20L78.5%20276%20L74.3%20282%20L67.6%20288%20L59.3%20294%20L50.0%20300%27%20stroke-width=%272.2%27/%3E%3Cpath%20d=%27M50.0%200%20L40.7%206%20L32.4%2012%20L25.7%2018%20L21.5%2024%20L20.0%2030%20L21.5%2036%20L25.7%2042%20L32.4%2048%20L40.7%2054%20L50.0%2060%20L59.3%2066%20L67.6%2072%20L74.3%2078%20L78.5%2084%20L80.0%2090%20L78.5%2096%20L74.3%20102%20L67.6%20108%20L59.3%20114%20L50.0%20120%20L40.7%20126%20L32.4%20132%20L25.7%20138%20L21.5%20144%20L20.0%20150%20L21.5%20156%20L25.7%20162%20L32.4%20168%20L40.7%20174%20L50.0%20180%20L59.3%20186%20L67.6%20192%20L74.3%20198%20L78.5%20204%20L80.0%20210%20L78.5%20216%20L74.3%20222%20L67.6%20228%20L59.3%20234%20L50.0%20240%20L40.7%20246%20L32.4%20252%20L25.7%20258%20L21.5%20264%20L20.0%20270%20L21.5%20276%20L25.7%20282%20L32.4%20288%20L40.7%20294%20L50.0%20300%27%20stroke-width=%272.2%27/%3E%3Cpath%20d=%27M50.0%200%20L50.0%200%20M67.6%2012%20L32.4%2012%20M78.5%2024%20L21.5%2024%20M78.5%2036%20L21.5%2036%20M67.6%2048%20L32.4%2048%20M50.0%2060%20L50.0%2060%20M32.4%2072%20L67.6%2072%20M21.5%2084%20L78.5%2084%20M21.5%2096%20L78.5%2096%20M32.4%20108%20L67.6%20108%20M50.0%20120%20L50.0%20120%20M67.6%20132%20L32.4%20132%20M78.5%20144%20L21.5%20144%20M78.5%20156%20L21.5%20156%20M67.6%20168%20L32.4%20168%20M50.0%20180%20L50.0%20180%20M32.4%20192%20L67.6%20192%20M21.5%20204%20L78.5%20204%20M21.5%20216%20L78.5%20216%20M32.4%20228%20L67.6%20228%20M50.0%20240%20L50.0%20240%20M67.6%20252%20L32.4%20252%20M78.5%20264%20L21.5%20264%20M78.5%20276%20L21.5%20276%20M67.6%20288%20L32.4%20288%20M50.0%20300%20L50.0%20300%27%20stroke-width=%271.3%27%20opacity=%27.7%27/%3E%3C/g%3E%3C/svg%3E");--logro:#B8956A;--logro-l:#d9b88c}
+.dash-prox,.fact-card,.depd-hero,.page-header.hero,.det-hero,.guion-header{position:relative;isolation:isolate}
+.dash-prox::before,.fact-card::before,.depd-hero::before,.page-header.hero::before,.det-hero::before,.guion-header::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--helix) no-repeat right 26px center/auto 150%;opacity:.1;pointer-events:none}
+@keyframes nlRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes nlDraw{to{stroke-dashoffset:0}}
+@keyframes nlPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@keyframes nlCheck{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+#vhome.intro .dash-card,#vhome.intro .dash-prox,#vhome.intro .fact-card{animation:nlRise .5s ease both}
+.med-serie path.ln,.serie path.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:nlDraw 1s .15s ease forwards}
+.toast.logro{background:linear-gradient(135deg,var(--t900),#1f4d5e);box-shadow:inset 0 0 0 .5px rgba(217,184,140,.7),0 8px 24px rgba(4,52,44,.3)}
+.toast-ck{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(217,184,140,.22);display:inline-flex;align-items:center;justify-content:center;color:var(--logro-l);animation:nlPop .45s ease both}
+.toast-ck polyline{stroke-dasharray:24;stroke-dashoffset:24;animation:nlCheck .4s .2s ease forwards}
+.dash-fel{grid-column:1/-1;border-color:rgba(184,149,106,.5);background:linear-gradient(135deg,rgba(184,149,106,.1),var(--sf) 55%)}
+.dash-fel[hidden]{display:none}
+.dash-fel .dash-card-title svg{color:var(--logro)}
+.fel-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:.5px solid var(--bdm)}
+.fel-row:first-child{border-top:0}
+.fel-dot{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(184,149,106,.2);color:var(--logro);display:flex;align-items:center;justify-content:center}
+.fel-txt{flex:1;min-width:0}
+.fel-n{font-size:14px;font-weight:600;color:var(--g900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fel-s{font-size:12px;color:var(--g500);margin-top:2px}
+.fel-b{flex:none;border:.5px solid var(--bdm);background:var(--sf);border-radius:10px;padding:7px 12px;font:inherit;font-size:12px;font-weight:600;color:var(--g900);cursor:pointer}
+.fel-b:hover{background:var(--g100)}
+.fel-x{flex:none;border:0;background:transparent;color:var(--g400);width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1}
+.fel-x:hover{background:var(--g100);color:var(--g900)}
+@media (max-width:560px){.fel-row{flex-wrap:wrap}.fel-txt{flex-basis:calc(100% - 50px)}.fel-b{margin-left:42px}}
+@media (prefers-reduced-motion:reduce){#vhome.intro .dash-card,#vhome.intro .dash-prox,#vhome.intro .fact-card{animation:none}.med-serie path.ln,.serie path.ln{animation:none;stroke-dasharray:none;stroke-dashoffset:0}.toast-ck,.toast-ck polyline{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -2410,6 +2439,13 @@ input.inp,select.inp{height:44px;padding-top:0;padding-bottom:0}
       <div id="dashProxima"></div>
       <div id="dashTodoOk"></div>
       <div class="dash-grid g2" id="dashSecHoy" data-col="hoy">
+        <div class="dash-card dash-fel" data-dc="felicitar" id="dashFelCard" hidden>
+          <div class="dash-card-head">
+            <span class="dash-card-title"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Para felicitar</span>
+            <span class="dash-card-count" id="dashFelCount">0</span>
+          </div>
+          <div id="dashFel"></div>
+        </div>
         <div class="dash-card dash-resumen" data-dc="resumen" id="dashResumenCard" hidden>
           <div class="dash-card-head">
             <span class="dash-card-title"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Resumen de la semana pasada</span>
@@ -4084,6 +4120,7 @@ function toast(msg,o={}){
   const el=document.createElement('div'); el.className='toast'+(o.tipo?' '+o.tipo:'');
   el.setAttribute('role',o.tipo==='error'?'alert':'status');
   const t=document.createElement('span'); t.textContent=msg; el.appendChild(t);
+  if(o.tipo==='logro'){ const ck=document.createElement('span'); ck.className='toast-ck'; ck.setAttribute('aria-hidden','true'); ck.innerHTML='<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>'; el.insertBefore(ck,t); }
   let tm=null, cerrado=false;
   const cerrar=()=>{ if(cerrado) return; cerrado=true; clearTimeout(tm); el.classList.add('out'); setTimeout(()=>el.remove(),220); };
   if(o.accion){ const b=document.createElement('button'); b.type='button'; b.textContent=o.accion.texto; b.onclick=()=>{ cerrar(); o.accion.fn(); }; el.appendChild(b); }
@@ -5029,7 +5066,22 @@ function kCelda(l, v, sub, icono, cls, go){
   const inner = `<div class="kcell-h"><span>${l}</span>${kIco(icono)}</div><b>${v}</b><div class="kcell-s">${sub || '&nbsp;'}</div>`;
   return go ? `<button type="button" class="kcell ${cls || ''}" onclick="${go}">${inner}</button>` : `<div class="kcell ${cls || ''}">${inner}</div>`;
 }
-function kStripPon(id, celdas){ const el = document.getElementById(id); if(!el) return; el.style.setProperty('--kc', Math.min(4, Math.max(2, celdas.length))); el.innerHTML = celdas.join(''); }
+const _kSeen = {};
+function kStripPon(id, celdas){ const el = document.getElementById(id); if(!el) return; el.style.setProperty('--kc', Math.min(4, Math.max(2, celdas.length))); el.innerHTML = celdas.join(''); if(!_kSeen[id]){ _kSeen[id] = 1; kCuenta(el); } }
+// Las cifras de una franja cuentan hasta su valor la primera vez que salen (solo si son un número con su unidad; con «reducir movimiento», no)
+function kCuenta(el){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  el.querySelectorAll('.kcell b').forEach(b => {
+    const txt = b.textContent, m = txt.match(/^([^\d]*)(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d+))?([^\d]*)$/); if(!m) return;
+    const dec = (m[3] || '').length, fin = parseFloat(m[2].replace(/\./g, '') + (dec ? '.' + m[3] : '')); if(!(fin > 0)) return;
+    const t0 = performance.now(), dur = 700;
+    (function paso(ahora){
+      const k = Math.min(1, (ahora - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = fin * e;
+      b.textContent = k >= 1 ? txt : m[1] + v.toLocaleString('es-ES', {minimumFractionDigits: dec, maximumFractionDigits: dec}) + m[4];
+      if(k < 1) requestAnimationFrame(paso);
+    })(t0);
+  });
+}
 const K_IC = {
   users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   ok:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
@@ -5235,6 +5287,7 @@ function renderFactOfDay(){
 }
 
 async function loadDashboard(){
+  if(!window._dashIntro){ window._dashIntro = 1; const vh = document.getElementById('vhome'); if(vh){ [...vh.querySelectorAll('.dash-prox,.fact-card,.dash-card')].forEach((e, i) => { e.style.animationDelay = Math.min(i, 9) * 55 + 'ms'; }); vh.classList.add('intro'); setTimeout(() => vh.classList.remove('intro'), 1900); } }
   skPoner('dashProxima', '<span class="sk sk-banner"></span>');
   dashVivoIniciar();
   document.getElementById('dashDate').textContent=fechaLarga(new Date());
@@ -5257,13 +5310,13 @@ async function loadDashboard(){
     .sort((a,b)=>(a.fecha+  (a.hora||'')).localeCompare(b.fecha+(b.hora||'')));
   _dash.hoy=sesiones.filter(c=>c.fecha===todayISO).length;
   pintarProximaDash(dashCitas,dashDeps);
-  dashResumenPintar(dashDeps,dashCitas);
+  dashResumenPintar(dashDeps,dashCitas); dashDepsCache = dashDeps; dashFelicitarPintar(dashDeps);
   document.getElementById('dashSesionesCount').textContent=sesiones.length;
   document.getElementById('dashSesiones').innerHTML=sesiones.length?sesiones.slice(0,5).map(c=>{
     const tag=c.fecha===todayISO?'Hoy':'Mañana';
     const hora=c.hora?c.hora.slice(0,5)+' h':'';
     return `<div class="dash-row"><div class="dash-row-dot ${c.fecha===todayISO?'gold':'teal'}"></div><div class="dash-row-txt"><div class="dash-row-name">${c.cliente}</div><div class="dash-row-sub">${c.servicio||'Revisión'}${hora?' · '+hora:''}</div></div><span class="dash-row-tag">${tag}</span></div>`;
-  }).join(''):dashVacio('cal','Sin sesiones para hoy ni para mañana.');
+  }).join(''):dashVacio('cal','Nada en la agenda hoy ni mañana. Buen momento para ponerte al día.');
   { const cs=document.querySelector('[data-dc="sesiones"]'); if(cs) cs.classList.toggle('compact',!sesiones.length); }
 
   // ── Pagos pendientes/atrasados ──
@@ -5929,6 +5982,64 @@ function cartPintarHacer(){
   }).join('');
   cargarAvatares(el);
 }
+// Para felicitar: hitos de los clientes (objetivo cumplido, racha de buena adherencia, cumpleaños, aniversario). Cada uno lleva su botón para escribirle una nota; nada se publica solo.
+const FEL_KEY = 'nl_felic_visto';
+function felLeer(){ try{ const v = JSON.parse(localStorage.getItem(FEL_KEY) || '{}'); return v && typeof v === 'object' ? v : {}; }catch(e){ return {}; } }
+function felMarcar(k){ try{ const v = felLeer(), lim = Date.now() - 200*86400000; Object.keys(v).forEach(x => { if(v[x] < lim) delete v[x]; }); v[k] = Date.now(); localStorage.setItem(FEL_KEY, JSON.stringify(v)); }catch(e){} }
+let _felItems = [], _felTok = 0;
+async function dashFelicitarPintar(deps){
+  const card = document.getElementById('dashFelCard'), el = document.getElementById('dashFel'); if(!card || !el) return;
+  if(!Array.isArray(deps) || !deps.length){ card.hidden = true; return; }
+  const tok = ++_felTok, hoy = localISO(new Date()), vistos = felLeer(), items = [];
+  const prim = n => String(n || '').trim().split(/\s+/)[0] || '';
+  const dd = dep => deps.find(d => d.id == dep);
+  const hace = n => { const d = new Date(); d.setDate(d.getDate() + n); return localISO(d); };
+  let obj = null, segs = null, perf = null;
+  try{ obj = await sb(`objetivos_cliente?estado=eq.cumplido&cerrado_en=gte.${hace(-14)}&select=id,deportista_id,cerrado_en`); }catch(e){}
+  try{ segs = await sb(`seguimientos?semana=gte.${hace(-91)}&select=deportista_id,semana,respuestas&order=semana.asc`); }catch(e){}
+  try{ perf = await sb('antropometria_perfil?select=deportista_id,fecha_nacimiento'); }catch(e){}
+  if(tok !== _felTok) return;
+  if(Array.isArray(obj)) obj.forEach(o => { const d = dd(o.deportista_id); if(!d) return;
+    items.push({ k: 'obj-' + o.id, dep: d.id, nombre: d.nombre, txt: 'Ha cumplido su objetivo', ord: 0,
+      sug: `¡Enhorabuena, ${prim(d.nombre)}! Has conseguido tu objetivo. Gracias por tu constancia: ¡a seguir así!` }); });
+  if(Array.isArray(segs)){
+    const ant = dashLunesAnterior(), por = {};
+    segs.forEach(s => { (por[s.deportista_id] = por[s.deportista_id] || {})[s.semana] = s.respuestas || {}; });
+    Object.keys(por).forEach(id => { const d = dd(id); if(!d) return;
+      let n = 0, w = ant; while(por[id][w] && por[id][w].adherencia >= 4){ n++; w = dashSumaDias(w, -7); }
+      const um = [12, 8, 4].find(u => n >= u); if(!um) return;
+      items.push({ k: `racha-${id}-${um}`, dep: d.id, nombre: d.nombre, txt: `${n} semanas seguidas con buena adherencia`, ord: 1,
+        sug: `${prim(d.nombre)}, llevas ${n} semanas seguidas cumpliendo muy bien con tu plan. ¡Muy buen trabajo!` }); });
+  }
+  if(Array.isArray(perf)) perf.forEach(p => { const d = dd(p.deportista_id); if(!d || !p.fecha_nacimiento) return;
+    const [y, m, dia] = String(p.fecha_nacimiento).slice(0, 10).split('-').map(Number); if(!m) return;
+    const hoyD = new Date(hoy + 'T00:00:00'); let prox = new Date(hoyD.getFullYear(), m - 1, dia);
+    const dif = Math.round((prox - hoyD) / 86400000); if(dif < 0 || dif > 7) return;
+    const txt = dif === 0 ? 'Cumple años hoy' : dif === 1 ? 'Cumple años mañana' : 'Cumple años el ' + prox.toLocaleDateString('es-ES', {day:'numeric', month:'long'});
+    items.push({ k: `bday-${d.id}-${prox.getFullYear()}`, dep: d.id, nombre: d.nombre, txt, ord: 2 - (dif === 0 ? 1.5 : 0),
+      sug: `¡Feliz cumpleaños, ${prim(d.nombre)}! Que tengas un gran día.` }); });
+  deps.forEach(d => { const f = String(d.created_at || '').slice(0, 10); if(!f) return;
+    const [y, m, dia] = f.split('-').map(Number), hoyD = new Date(hoy + 'T00:00:00'), años = hoyD.getFullYear() - y; if(años < 1) return;
+    const aniv = new Date(hoyD.getFullYear(), m - 1, dia), dif = Math.round((aniv - hoyD) / 86400000); if(dif < -3 || dif > 3) return;
+    items.push({ k: `aniv-${d.id}-${años}`, dep: d.id, nombre: d.nombre, txt: años === 1 ? 'Hace un año que empezó contigo' : `Hace ${años} años que empezó contigo`, ord: 3,
+      sug: `${prim(d.nombre)}, hoy hace ${años === 1 ? 'un año' : años + ' años'} que empezamos juntos. Gracias por tu confianza.` }); });
+  const vis = items.filter(x => !vistos[x.k]).sort((a, b) => a.ord - b.ord).slice(0, 5);
+  _felItems = vis;
+  document.getElementById('dashFelCount').textContent = vis.length;
+  if(!vis.length){ card.hidden = true; return; }
+  const ico = '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  el.innerHTML = vis.map((x, i) => `<div class="fel-row"><span class="fel-dot">${ico}</span><div class="fel-txt"><div class="fel-n">${sudEsc(x.nombre)}</div><div class="fel-s">${sudEsc(x.txt)}</div></div><button type="button" class="fel-b" onclick="felEscribir(${i})">Escribirle</button><button type="button" class="fel-x" onclick="felDescartar(${i})" aria-label="Descartar este aviso de ${sudEsc(x.nombre)}" title="Descartar">×</button></div>`).join('');
+  card.hidden = false;
+}
+function felDescartar(i){ const x = _felItems[i]; if(!x) return; felMarcar(x.k); _felItems.splice(i, 1); dashFelicitarPintar(dashDepsCache); }
+function felEscribir(i){
+  const x = _felItems[i]; if(!x) return; felMarcar(x.k);
+  abrirFichaDash(x.dep);
+  let n = 0; const t = setInterval(() => { const ta = document.getElementById('depNotaCli'); n++;
+    if(ta){ clearInterval(t); depTab('resumen'); if(!ta.value.trim()) ta.value = x.sug; ta.scrollIntoView({block:'center', behavior:'smooth'}); toast('Te he dejado una frase para empezar: cámbiala y pulsa «Publicar nota».'); }
+    else if(n > 30) clearInterval(t); }, 100);
+}
+let dashDepsCache = [];
 // Resumen de la semana pasada (lunes a miércoles; se oculta por semana). Sin SQL: seguimientos, historial y citas que ya se cargan.
 function dashLunesAnterior(){ const l = new Date(lunesMadridISO() + 'T00:00:00Z'); l.setUTCDate(l.getUTCDate() - 7); return l.toISOString().slice(0, 10); }
 function dashSumaDias(iso, n){ const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
@@ -5969,12 +6080,15 @@ async function dashResumenPintar(todos, citasT){
     + lista('Con molestias:', molest, d => chip(d, '', ''));
   card.hidden = false;
 }
+let _hacerPrev = -1;
 function dashPorHacerPintar(){
   const el = document.getElementById('dashPorHacer'); if(!el) return;
   const T = (_cart.tareas || []).slice().sort((a, b) => b.urg - a.urg || (b.edad || 0) - (a.edad || 0) || String(a.nombre).localeCompare(String(b.nombre), 'es'));
   document.getElementById('dashHacerCount').textContent = T.length;
   if(!_cart.listo){ el.innerHTML = skRows(3); return; }
-  if(!T.length){ el.innerHTML = dashVacio('ok', 'Nada pendiente.'); return; }
+  if(!T.length && _hacerPrev > 0 && document.getElementById('vhome').classList.contains('active')) toast('Todo hecho por ahora. Buen trabajo.', {tipo:'logro', ms:4200});
+  _hacerPrev = T.length;
+  if(!T.length){ el.innerHTML = dashVacio('ok', 'Todo hecho por ahora. Buen trabajo.'); return; }
   el.innerHTML = T.slice(0, 5).map(t => `<button type="button" class="dash-row dash-hacer" onclick="${t.fn}"><div class="dash-row-dot ${t.urg === 2 ? 'red' : 'gold'}"></div><div class="dash-row-txt"><div class="dash-row-name">${sudEsc(t.nombre)}</div><div class="dash-row-sub">${sudEsc(t.txt)}</div></div><span class="dash-row-tag">${t.btn}</span></button>`).join('') +
     (T.length > 5 ? `<button type="button" class="dash-mas" onclick="navTo('cartera')">Ver las ${T.length} tareas</button>` : '');
 }
@@ -8903,7 +9017,7 @@ function medSvg(series,titulo,unit,dec,rango){
       defs=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${se.color}" stop-opacity=".24"/><stop offset="1" style="stop-color:${se.color}" stop-opacity="0"/></linearGradient></defs>`;
       cuerpo+=`<path d="${ruta} L${pz[0].toFixed(1)} ${yb} L${P[0][0].toFixed(1)} ${yb} Z" fill="url(#${id})" stroke="none"/>`;
     }
-    cuerpo+=`<path d="${ruta}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    cuerpo+=`<path class="ln" pathLength="1" d="${ruta}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
     se.sr.forEach((p,i)=>{
       const ult=i===se.sr.length-1, cx=P[i][0].toFixed(1), cy=P[i][1].toFixed(1);
       const tt=sudEsc(`${multi?(se.name+' · '):''}${fmtF(p.fecha)}|${medNum(p.v,dec)} ${unit}`);
@@ -11412,7 +11526,7 @@ async function guardarConsulta(){
       }else toast('Cita marcada como hecha' + (C.depId != null ? ' y consulta registrada' : ''));
       const c = citas.find(x => x.id == C.cita.id); if(c){ c.hecha = true; if(upd.pagado) c.pagado = true; }
       if(typeof renderCitas === 'function') renderCitas();
-    }else toast('Consulta registrada');
+    }else toast('Consulta registrada', {tipo:'logro'});
     const dep = C.depId;
     cerrarConsulta();
     if(dep != null && currentDepId == dep && document.getElementById('vdepdet').classList.contains('active')) openDepDet(dep);
