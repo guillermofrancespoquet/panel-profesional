@@ -954,7 +954,8 @@ async function loadStateFromSupabase(){
   const perfilByDep = {}; (perfiles||[]).forEach(p=>perfilByDep[p.deportista_id]=p);
   const valsByDep = {};
   (valoraciones||[]).forEach(v=>{ (valsByDep[v.deportista_id] = valsByDep[v.deportista_id]||[]).push(v); });
-  STATE.clients = (deportistas||[]).map(dep=>buildClientFromRows(dep, perfilByDep[dep.id], valsByDep[dep.id]));
+  const cArch = new URLSearchParams(location.search).get('c');   // los archivados no salen en la lista (salvo el que se abre desde su ficha)
+  STATE.clients = (deportistas||[]).filter(dep=>!dep.archivado_en || dep.id==cArch).map(dep=>buildClientFromRows(dep, perfilByDep[dep.id], valsByDep[dep.id]));
   // Las filas solo traen la clave "resumen" si la columna existe en Supabase.
   if(valoraciones && valoraciones.length) SYNC_RESUMEN_DISPONIBLE = ('resumen' in valoraciones[0]) ? true : false;
   programarSyncResumenes();
