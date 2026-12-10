@@ -3871,9 +3871,10 @@ function mostrarSinSesion() {
 }
 async function cargarLista() {
   show('vlista'); const el = document.getElementById('lista'); el.innerHTML = skel();
-  const [d, m] = await Promise.all([sb('clientes_deportivos?select=id,nombre,deporte,objetivo_impresiones&order=nombre.asc').catch(() => null), sb('menus_cliente?select=deportista_id,publicado_en,actualizado,titulo').catch(() => null)]);
+  const [d, m] = await Promise.all([sb('clientes_deportivos?select=id,nombre,deporte,objetivo_impresiones,archivado_en&order=nombre.asc').then(r => Array.isArray(r) ? r : sb('clientes_deportivos?select=id,nombre,deporte,objetivo_impresiones&order=nombre.asc')).catch(() => null), sb('menus_cliente?select=deportista_id,publicado_en,actualizado,titulo').catch(() => null)]);
   if (!Array.isArray(d)) { el.innerHTML = '<p class="med-empty">No se pudo cargar la lista de clientes. Comprueba que has entrado en el panel con tu cuenta de profesional.</p>'; return; }
-  deportistas = d; _menus = {}; if (Array.isArray(m)) m.forEach(x => { _menus[x.deportista_id] = x; });
+  const cAr = new URLSearchParams(location.search).get('c');   // los archivados no salen en la lista (salvo el que se abre desde su ficha)
+  deportistas = d.filter(x => !x.archivado_en || x.id == cAr); _menus = {}; if (Array.isArray(m)) m.forEach(x => { _menus[x.deportista_id] = x; });
   window._sinSql = !Array.isArray(m);
   pintarLista(); mnPrecargar();
 }

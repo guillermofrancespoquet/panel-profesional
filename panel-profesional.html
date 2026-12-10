@@ -304,6 +304,7 @@ body.dark-mode .btn-soft.est-acc{color:var(--g700);border-color:var(--bdm,var(--
 .depd-hero .btn-action:hover{background:rgba(255,255,255,.18) !important;opacity:1}
 .depd-hero .btn-action.primary{background:#F4F2ED !important;border-color:#F4F2ED;color:var(--t900) !important}
 .depd-hero .btn-action.primary:hover{background:#fff !important}
+.depd-hero:has(.depd-menu:not([hidden])){z-index:30}
 .depd-more{position:relative;display:inline-flex}
 .depd-more-b{padding-left:12px !important;padding-right:12px !important}
 .depd-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:190px;background:var(--sf);border:.5px solid var(--bdm);border-radius:12px;padding:5px;box-shadow:0 10px 28px rgba(0,0,0,.22);z-index:60}
@@ -2843,6 +2844,7 @@ input.inp,select.inp{height:44px;padding-top:0;padding-bottom:0}
         <input type="text" id="depSearchInp" placeholder="Buscar por nombre…" oninput="filterDeportistas()">
       </div>
       <button type="button" class="ui-btn" id="depBajasBtn" style="display:none" onclick="toggleBajas()"></button>
+      <button type="button" class="ui-btn" id="depArchBtn" style="display:none" onclick="toggleArch()"></button>
       <div class="agenda-tabs dep-vista" id="depVista" role="group" aria-label="Forma de ver la lista">
         <button type="button" class="agenda-tab" data-v="tarjetas" onclick="depVistaSet('tarjetas')">Tarjetas</button>
         <button type="button" class="agenda-tab" data-v="tabla" onclick="depVistaSet('tabla')">Tabla</button>
@@ -5294,7 +5296,7 @@ async function loadDashboard(){
   renderFactOfDay();
   loadRecordatorios();
   let [dashClients,dashCitas,dashDeps]=await Promise.all([getAll(),getCitas(),getDeportistas()]);
-  dashClients=dashClients||[];dashCitas=dashCitas||[];_nov.nombres={};(dashDeps||[]).forEach(d=>{_nov.nombres[d.id]=d.nombre;});dashDeps=(dashDeps||[]).filter(d=>!d.fecha_baja);
+  dashClients=dashClients||[];dashCitas=dashCitas||[];_nov.nombres={};(dashDeps||[]).forEach(d=>{_nov.nombres[d.id]=d.nombre;});dashDeps=(dashDeps||[]).filter(d=>!d.fecha_baja&&!d.archivado_en);
   cargarNovedades();
   citas=dashCitas;   // la misma lista que la agenda: así «Editar» y «Registrar consulta» de la próxima cita funcionan desde aquí
   _dash={hoy:0,venc:0,revs:0,avisos:null};
@@ -5821,7 +5823,7 @@ async function cargarCartera(opts){
     const lista0 = await getDeportistas();
     if(!Array.isArray(lista0)){ const st0 = document.getElementById('cartStrip'); if(st0) st0.innerHTML = ''; if(sub) sub.textContent = 'No se pudo cargar'; if(lista) lista.innerHTML = vacioHtml('users','No se pudo cargar la cartera','Comprueba la conexión y pulsa «Actualizar».'); return; }
     deportistas = lista0;
-    const deps = lista0.filter(d => !d.fecha_baja);
+    const deps = lista0.filter(d => !d.fecha_baja && !d.archivado_en);
     const seguro = p => Promise.resolve(p).then(v => Array.isArray(v) ? v : null).catch(() => null);
     const hoy = localISO(new Date()), lunes = lunesMadridISO();
     const haceD = n => localISO(new Date(Date.now() - n * 86400000));
@@ -6765,7 +6767,7 @@ function depVistaSet(v) { _depVista = v === 'tabla' ? 'tabla' : 'tarjetas'; try 
 // Franja de cifras de Nutrición Deportiva (misma pieza que Facturación)
 function depStripPintar() {
   const el = document.getElementById('depStrip'); if (!el) return;
-  const act = (deportistas || []).filter(d => !d.fecha_baja);
+  const act = (deportistas || []).filter(d => !d.fecha_baja && !d.archivado_en);
   if (!act.length) { el.style.display = 'none'; return; }
   el.style.display = '';
   const n = (k, s, p) => `${k} ${k === 1 ? s : p}`;
@@ -6807,21 +6809,42 @@ function filterDeportistas() {
   renderDeportistas();
 }
 
-let _verBajas = false;
-function toggleBajas() { _verBajas = !_verBajas; renderDeportistas(); }
+let _verBajas = false, _verArch = false;
+function toggleBajas() { _verBajas = !_verBajas; _verArch = false; renderDeportistas(); }
+function toggleArch() { _verArch = !_verArch; _verBajas = false; renderDeportistas(); }
+// Archivar (dic 2026): el cliente sale de las listas y de la Cartera pero conserva todo; se recupera cuando quieras. Requiere sql/supabase_archivar_clientes.sql
+async function depArchivar(id, arch) {
+  const d = deportistas.find(x => x.id == id); if (!d) return;
+  const upd = { archivado_en: arch ? localISO(new Date()) : null };
+  const r = await patchDep(id, upd);
+  if (esErrorSb(r)) { toast('No se pudo ' + (arch ? 'archivar' : 'restaurar') + '. ¿Has ejecutado supabase_archivar_clientes.sql en Supabase?', { tipo: 'error', ms: 7000 }); return; }
+  Object.assign(d, upd);
+  _cart.at = 0; try { Object.keys(_cargado).forEach(k => delete _cargado[k]); } catch (e) {}
+  if (arch) {
+    _verArch = false; navTo('deportiva'); renderDeportistas();
+    toast(`${d.nombre} archivado. Lo encuentras en «Archivados».`, { tipo: 'logro', ms: 6000, accion: { texto: 'Deshacer', fn: () => depArchivar(id, false) } });
+  } else {
+    renderDeportistas(); if (document.getElementById('vdepdet').classList.contains('active')) openDepDet(id);
+    toast(`${d.nombre} restaurado.`, { tipo: 'logro' });
+  }
+  try { if (typeof cargarCartera === 'function') cargarCartera({ silencioso: true }); } catch (e) {}
+}
 function renderDeportistas() {
   // Los deportistas dados de baja se guardan (plazo legal de conservación) pero no estorban: se ven con «Ver bajas»
-  const nBajas = deportistas.filter(d => d.fecha_baja).length, bb = document.getElementById('depBajasBtn');
-  if (bb) { bb.style.display = nBajas ? '' : 'none'; bb.textContent = _verBajas ? 'Ocultar bajas' : `Ver bajas (${nBajas})`; }
+  const nBajas = deportistas.filter(d => d.fecha_baja && !d.archivado_en).length, bb = document.getElementById('depBajasBtn');
+  if (bb) { bb.style.display = nBajas && !_verArch ? '' : 'none'; bb.textContent = _verBajas ? 'Ocultar bajas' : `Ver bajas (${nBajas})`; }
+  const nArch = deportistas.filter(d => d.archivado_en).length, ab = document.getElementById('depArchBtn');
+  if (ab) { ab.style.display = nArch ? '' : 'none'; ab.textContent = _verArch ? 'Volver a mis clientes' : `Archivados (${nArch})`; }
+  if (_verArch && !nArch) _verArch = false;
   // Apply search filter
-  depStripPintar();
-  let filtered = _verBajas ? deportistas : deportistas.filter(d => !d.fecha_baja);
+  depStripPintar(); if (_verArch) { const se = document.getElementById('depStrip'); if (se) se.style.display = 'none'; }
+  let filtered = _verArch ? deportistas.filter(d => d.archivado_en) : _verBajas ? deportistas.filter(d => !d.archivado_en) : deportistas.filter(d => !d.fecha_baja && !d.archivado_en);
   if (depSearchTerm) filtered = filtered.filter(d => d.nombre.toLowerCase().includes(depSearchTerm));
   // Filtros con contador por estado (cuando la Cartera ya ha calculado el estado de cada uno)
   const chipsEl = document.getElementById('depChips'), conEstado = _cart.listo && (_cart.filas || []).length;
   if (chipsEl) {
     const base = filtered, cuenta = k => base.filter(d => depEstado(d.id) === k).length;
-    chipsEl.innerHTML = conEstado ? [['todos', 'Todos', base.length], ['risk', 'En riesgo', cuenta('risk')], ['warn', 'Por mirar', cuenta('warn')], ['ok', 'Al día', cuenta('ok')]]
+    chipsEl.innerHTML = conEstado && !_verArch ? [['todos', 'Todos', base.length], ['risk', 'En riesgo', cuenta('risk')], ['warn', 'Por mirar', cuenta('warn')], ['ok', 'Al día', cuenta('ok')]]
       .map(([k, l, c]) => `<button type="button" class="dep-chip${_depFiltro === k ? ' active' : ''}" aria-pressed="${_depFiltro === k}" onclick="depFiltroSet('${k}')">${l}<b>${c}</b></button>`).join('') : '';
   }
   if (conEstado && _depFiltro !== 'todos') filtered = filtered.filter(d => depEstado(d.id) === _depFiltro);
@@ -6840,7 +6863,8 @@ function renderDeportistas() {
   document.getElementById('depsub').textContent = deportistas.length ? `${deportistas.length} deportista${deportistas.length>1?'s':''}${filtered.length!==deportistas.length?` · ${filtered.length} visible${filtered.length!==1?'s':''}`:''}` : 'Sin deportistas todavía';
 
   const g = document.getElementById('depgrid');
-  g.className = _depVista === 'tabla' ? 'cart-list dep-tabla' : 'dep-grid';
+  const vTabla = _depVista === 'tabla' && !_verArch;
+  g.className = vTabla ? 'cart-list dep-tabla' : 'dep-grid';
   if (!deportistas.length) {
     g.innerHTML = vacioHtml('users','Todavía no tienes deportistas','Añade al primero para llevar su ficha, sus mediciones y su seguimiento semanal.',{t:'Nuevo deportista',f:'openAddDep()'});
     return;
@@ -6849,7 +6873,7 @@ function renderDeportistas() {
     g.innerHTML = vacioHtml('search','Sin resultados','Prueba con otro nombre o quita el filtro.');
     return;
   }
-  if (_depVista === 'tabla' && _cart.listo) {
+  if (vTabla && _cart.listo) {
     const nom = (a, b) => String(a.d.nombre).localeCompare(String(b.d.nombre), 'es');
     const fl = filtered.map(d => (_cart.filas || []).find(f => f.d.id == d.id)).filter(Boolean)
       .sort((a, b) => CART_EST[a.est].o - CART_EST[b.est].o || b.nRed - a.nRed || b.chips.length - a.chips.length || nom(a, b));
@@ -6863,7 +6887,7 @@ function renderDeportistas() {
       <div class="dep-avatar">${avatarContent}</div>
       <div class="dep-name">${d.nombre}</div>
       <div class="dep-sport">${d.deporte || '—'}</div>
-      ${d.objetivo ? `<div class="dep-obj-badge">${d.objetivo}</div>` : ''}${d.fecha_baja ? '<div class="pill-baja">De baja</div>' : ''}
+      ${d.objetivo ? `<div class="dep-obj-badge">${d.objetivo}</div>` : ''}${d.archivado_en ? `<div class="pill-baja">Archivado</div><button type="button" class="btn-soft" style="margin-top:8px" onclick="event.stopPropagation();depArchivar(${d.id},false)">Restaurar</button>` : d.fecha_baja ? '<div class="pill-baja">De baja</div>' : ''}
       ${revisionBadge(d.proxima_revision)}
       <div class="accion-badge subtle${d.proxima_accion?'':' empty'}" onclick="event.stopPropagation();openAccion('deportista',${d.id},'${(d.proxima_accion||'').replace(/'/g,"\\'")}')">${d.proxima_accion || '+ próxima acción'}</div>
     </div>`;
@@ -8288,7 +8312,7 @@ function openDepDet(id) {
       <div class="depd-avatar">${avatarContent}</div>
       <div class="depd-info">
         <div class="depd-name" role="heading" aria-level="1">${d.nombre}</div>
-        <div class="depd-sport">${d.deporte || 'Modalidad sin especificar'}</div>${d.fecha_baja ? `<span class="pill-baja">De baja desde ${fechaCorta(d.fecha_baja)}</span>` : ''}
+        <div class="depd-sport">${d.deporte || 'Modalidad sin especificar'}</div>${d.fecha_baja ? `<span class="pill-baja">De baja desde ${fechaCorta(d.fecha_baja)}</span>` : ''}${d.archivado_en ? `<span class="pill-baja" style="margin-left:6px">Archivado desde ${fechaCorta(d.archivado_en)}</span>` : ''}
         ${d.objetivo ? `<div class="dep-obj-badge" style="margin-top:6px">${d.objetivo}</div>` : ''}
       </div>
       <div class="depd-actions">
@@ -8309,6 +8333,9 @@ function openDepDet(id) {
             <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
           </button>
           <div class="depd-menu" id="depMasM" role="menu" hidden>
+            <button type="button" role="menuitem" onclick="depMasCerrar();depArchivar(${d.id},${d.archivado_en ? 'false' : 'true'})">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>${d.archivado_en ? 'Restaurar cliente' : 'Archivar cliente'}
+            </button>
             <button type="button" role="menuitem" class="danger" onclick="depMasCerrar();openDelDep(${d.id})">
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>Eliminar cliente…
             </button>
