@@ -1717,6 +1717,12 @@ button,a,[role=button],select,summary,label.btn{-webkit-tap-highlight-color:tran
 .frase-chip:last-child{color:var(--t600)}
 .frase-chip:focus-visible{outline:2px solid var(--t400);outline-offset:1px}
 .tl-chip.on{background:var(--t600);border-color:var(--t600);color:#fff}
+.tl-n{margin-left:6px;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+.tl-tools{display:flex;gap:10px;align-items:center;margin:0 0 14px;flex-wrap:wrap}
+.tl-q{flex:1 1 220px;max-width:340px;margin:0}
+.tl-flash{animation:tlFlash 1.6s ease-out}
+@keyframes tlFlash{0%{background:var(--gold-50)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.tl-flash{animation:none;background:var(--gold-50)}}
 .tl-chip:focus-visible{outline:2px solid var(--t400);outline-offset:1px}
 .tl-mes{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);margin:18px 0 10px}
 .tl-item{display:flex;gap:12px;position:relative;padding-bottom:14px}
@@ -1918,7 +1924,7 @@ body.dark-mode .btn-soft{color:var(--g700);border-color:var(--bdm,var(--bd))}
 .kcell-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:500;color:var(--g500)}
 .kcell-h svg{color:var(--g400);flex:none}
 .kcell.red .kcell-h svg{color:var(--red)}
-.kcell>b{font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-.025em;color:var(--g900);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kcell>b{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.025em;color:var(--g900);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kcell.red>b{color:var(--red)}
 .kcell-s{font-size:12px;color:var(--g500);line-height:1.4}
 .kcell-s .up{color:var(--t600);font-weight:600}.kcell-s .down{color:var(--red);font-weight:600}
@@ -2126,7 +2132,20 @@ input.inp,select.inp{height:44px;padding-top:0;padding-bottom:0}
 /* Ficha → Resumen en dos columnas (ordenador): estado y objetivo a la izquierda; revisión, contexto y notas a la derecha */
 .res-grid{display:flex;flex-direction:column}
 .res-main,.res-side{display:contents}
-.res-rev{order:1}.res-est{order:2}.res-obj{order:3}.res-ctx{order:4}.res-not{order:5}.res-cli{order:6}
+.res-rev{order:1}.res-est{order:2}.res-obj{order:3}.res-cli{order:4}.res-not{order:5}.res-ctx{order:6}
+/* Resumen: arriba lo que hay que mirar; el contexto, abajo y más compacto */
+.res-aten{background:var(--sf);border:.5px solid var(--bdm);border-left:3px solid var(--gold);border-radius:12px;padding:12px 16px;margin-bottom:1.25rem}
+.res-aten[hidden]{display:none}
+.res-aten-t{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:4px}
+.res-aten-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:.5px solid var(--bd);font-size:13px;line-height:1.45;color:var(--g900);min-width:0}
+.res-aten-r:first-of-type{border-top:0}
+.res-aten-r b{font-weight:600;margin-right:6px}
+.res-aten-r button{flex:none;margin:0}
+@media(max-width:560px){.res-aten-r{flex-wrap:wrap}}
+.res-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;font-size:13px;padding:.85rem 1rem}
+.res-clamp.abierto{display:block;-webkit-line-clamp:unset;line-clamp:unset}
+.res-mas{margin-top:6px;border:0;background:none;color:var(--t600);font:600 12px var(--f);cursor:pointer;padding:4px 0;min-height:32px}
+.res-mas:focus-visible{outline:2px solid var(--t400);outline-offset:2px;border-radius:4px}
 @media(min-width:1280px){
   #vdepdet .page{max-width:1120px}
   .res-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 28px;align-items:start}
@@ -5365,7 +5384,7 @@ async function loadDashboard(){
 const NOV_T = {
   seguimiento:   { u: 'Seguimiento semanal enviado', p: n => `${n} seguimientos enviados`, tab: 'seguimiento', aj: 'Seguimiento semanal enviado', push: true },
   comida:        { u: 'Comida anotada en el diario', p: n => `${n} comidas anotadas en el diario`, tab: 'seguimiento', aj: 'Comida o foto en el diario', push: true },
-  ficha:         { u: 'Ficha inicial enviada', p: n => `${n} fichas iniciales enviadas`, tab: 'seguimiento', aj: 'Ficha inicial enviada', push: true },
+  ficha:         { u: 'Ficha inicial enviada', p: n => `${n} fichas iniciales enviadas`, tab: 'gestion', aj: 'Ficha inicial enviada', push: true },
   consentimiento:{ u: 'Ha retirado un consentimiento', p: n => `${n} consentimientos retirados`, tab: 'archivos', aj: 'Retirada de un consentimiento', push: true },
   peso:          { u: 'Peso anotado', p: n => `${n} pesos anotados`, tab: 'seguimiento', aj: 'Peso anotado', push: false },
   foto:          { u: 'Foto de progreso subida', p: n => `${n} fotos de progreso subidas`, tab: 'seguimiento', aj: 'Foto de progreso', push: false },
@@ -8273,7 +8292,7 @@ async function createDeportista() {
   }
 }
 
-const DEP_TABS=[['resumen','Resumen'],['seguimiento','Seguimiento'],['mediciones','Mediciones'],['plan','Plan'],['archivos','Archivos'],['actividad','Actividad']];
+const DEP_TABS=[['resumen','Resumen'],['seguimiento','Seguimiento'],['mediciones','Mediciones'],['plan','Plan'],['archivos','Archivos'],['actividad','Actividad'],['gestion','Gestión']];
 // Difuminado a la derecha de las pestañas de la ficha cuando hay más por deslizar (móvil)
 function depTabsFade(){
   const t=document.querySelector('.depd-tabs'); if(!t||!t.parentNode) return;
@@ -8288,6 +8307,7 @@ function depTab(k){
   document.querySelectorAll('.depd-panel').forEach(pn=>pn.classList.toggle('on',pn.dataset.k===k));
   const b=document.querySelector('.depd-tab.on'); if(b&&b.scrollIntoView) b.scrollIntoView({block:'nearest',inline:'center'});
 }
+function depCtxAlt(b){ const bx=document.getElementById('depCtxBox'); if(!bx) return; const a=bx.classList.toggle('abierto'); b.textContent=a?'Ver menos':'Ver más'; b.setAttribute('aria-expanded',a?'true':'false'); }
 function depTabKey(e){
   const ks=DEP_TABS.map(t=>t[0]); let i=ks.indexOf(_depTab);
   if(e.key==='ArrowRight') i=(i+1)%ks.length; else if(e.key==='ArrowLeft') i=(i-1+ks.length)%ks.length; else if(e.key==='Home') i=0; else if(e.key==='End') i=ks.length-1; else return;
@@ -8346,6 +8366,7 @@ function openDepDet(id) {
 
     <div class="depd-tabbar"><div class="depd-tabs" role="tablist" aria-label="Secciones de la ficha" onkeydown="depTabKey(event)">${DEP_TABS.map(([k,t])=>`<button type="button" role="tab" class="depd-tab${k===_depTab?' on':''}" id="depTab-${k}" data-k="${k}" aria-selected="${k===_depTab}" aria-controls="depPanel-${k}" tabindex="${k===_depTab?0:-1}" onclick="depTab('${k}')">${t}${k==='archivos'?`<span class="tab-n">${(d.archivos||[]).length}</span>`:''}</button>`).join('')}</div></div>
     <div class="depd-panel${_depTab==='resumen' ? ' on' : ''}" role="tabpanel" id="depPanel-resumen" aria-labelledby="depTab-resumen" data-k="resumen" tabindex="0">
+    <div class="res-aten" id="depAten" role="region" aria-label="Qué mirar de este cliente" hidden></div>
     <div class="kstrip" id="depKStrip" aria-label="Cifras clave del deportista"></div>
     <div class="res-grid">
     <div class="res-main">
@@ -8383,19 +8404,6 @@ function openDepDet(id) {
       <p class="depd-actividad-line">${actividadTexto(d.ultima_actividad)}</p>
     </div>
 
-    <div class="depd-section res-ctx">
-      <p class="sec-title">Contexto</p>
-      <div class="depd-desc-box">${d.descripcion || 'Sin descripción todavía. Añádela editando este deportista.'}</div>
-    </div>
-
-    <div class="depd-section res-not">
-      <p class="sec-title">Notas privadas</p>
-      <textarea class="notes-ta" id="depNotes" oninput="_autoDep.cambio(${d.id},this.value)" placeholder="Objetivos, ajustes, observaciones de seguimiento…">${d.notas || ''}</textarea>
-      <div class="notes-foot">
-        <span class="save-ok" id="depSaveOk">✓ Guardado</span>
-      </div>
-    </div>
-
     <div class="depd-section res-cli">
       <p class="sec-title">Nota para el cliente</p>
       <textarea class="notes-ta" id="depNotaCli" maxlength="500" placeholder="Un mensaje corto que verá arriba en su área, por ejemplo tras la revisión…" style="min-height:90px">${sudEsc(d.nota_cliente || '')}</textarea>
@@ -8408,6 +8416,20 @@ function openDepDet(id) {
       <div class="frases-fila" id="depNotaFrases" role="group" aria-label="Frases rápidas">${frasesChips()}</div>
       <div id="depNotaFrasesEd"></div>
     </div>
+    <div class="depd-section res-not">
+      <p class="sec-title">Notas privadas</p>
+      <textarea class="notes-ta" id="depNotes" oninput="_autoDep.cambio(${d.id},this.value)" placeholder="Objetivos, ajustes, observaciones de seguimiento…">${d.notas || ''}</textarea>
+      <div class="notes-foot">
+        <span class="save-ok" id="depSaveOk">✓ Guardado</span>
+      </div>
+    </div>
+
+    <div class="depd-section res-ctx">
+      <p class="sec-title">Contexto</p>
+      <div class="depd-desc-box res-clamp" id="depCtxBox">${d.descripcion || 'Sin descripción todavía. Añádela editando este deportista.'}</div>
+      <button type="button" class="res-mas" id="depCtxMas" hidden onclick="depCtxAlt(this)" aria-expanded="false" aria-controls="depCtxBox">Ver más</button>
+    </div>
+
     </div>
     </div>
     </div>
@@ -8432,20 +8454,6 @@ function openDepDet(id) {
       <div class="med-box" id="diaBox">${skel(2)}</div>
     </div>
 
-    <div class="depd-section">
-      <p class="sec-title">Ficha inicial</p>
-      <div class="med-box" id="fichaBox">${skel(2)}</div>
-    </div>
-
-    <div class="depd-section">
-      <p class="sec-title">Formularios del cliente</p>
-      <div class="med-box" id="frmBox">${frmHtml(d)}</div>
-    </div>
-
-    <div class="depd-section">
-      <p class="sec-title">Acceso del cliente</p>
-      <div class="med-box" id="accBox">${skel(3)}</div>
-    </div>
     </div>
     <div class="depd-panel${_depTab==='mediciones' ? ' on' : ''}" role="tabpanel" id="depPanel-mediciones" aria-labelledby="depTab-mediciones" data-k="mediciones" tabindex="0">
     <div class="depd-section">
@@ -8526,10 +8534,27 @@ function openDepDet(id) {
       <div id="histList">${skel(3)}</div>
     </div>
     </div>
+    <div class="depd-panel${_depTab==='gestion' ? ' on' : ''}" role="tabpanel" id="depPanel-gestion" aria-labelledby="depTab-gestion" data-k="gestion" tabindex="0">
+    <div class="depd-section">
+      <p class="sec-title">Ficha inicial</p>
+      <div class="med-box" id="fichaBox">${skel(2)}</div>
+    </div>
+
+    <div class="depd-section">
+      <p class="sec-title">Formularios del cliente</p>
+      <div class="med-box" id="frmBox">${frmHtml(d)}</div>
+    </div>
+
+    <div class="depd-section">
+      <p class="sec-title">Acceso del cliente</p>
+      <div class="med-box" id="accBox">${skel(3)}</div>
+    </div>
+    </div>
   `;
   show('vdepdet');
   cargarAvatares(document.getElementById('depdetPage'));
   loadHistorial(d.id);
+  { const cb=document.getElementById('depCtxBox'), mb=document.getElementById('depCtxMas'); if(cb&&mb&&cb.textContent.length>230) mb.hidden=false; }
   loadAccesoCliente(d.id);
   loadSeguimientos(d.id); loadPreguntaExtra(d.id);
   depTabsFade();
@@ -9233,14 +9258,21 @@ async function loadEstado(depId){
   const pend = [['inicial', 'Cuestionario inicial'], ['anamnesis', 'Anamnesis']].filter(([k]) => !(fm[k] && fm[k].hecho)).map(x => x[1]);
   const fi = fichaEst && fichaEst[0] && fichaEst[0].enviado_en ? fichaEst[0] : null;
   if(pend.length && !fi) add('Formularios', 'Ficha inicial pendiente.', true);
-  if(fi){ const al = fiAlertas(fi.respuestas); add('Ficha inicial', al.length ? 'Enviada. A tener en cuenta: ' + al.join(' · ') + '.' : 'Enviada, sin alertas en salud.', al.length > 0, '<button type="button" class="btn-soft sm" onclick="depTab(\'seguimiento\')">Ver ficha</button>'); }
+  if(fi){ const al = fiAlertas(fi.respuestas); add('Ficha inicial', al.length ? 'Enviada. A tener en cuenta: ' + al.join(' · ') + '.' : 'Enviada, sin alertas en salud.', al.length > 0, '<button type="button" class="btn-soft sm" onclick="depTab(\'gestion\')">Ver ficha</button>'); }
 
   // Protección de datos: solo si el consentimiento está activado y el cliente no está de baja
   if(rgActivo() && !d.fecha_baja && !rgConsentOk(consEst, 'tratamiento')) add('Consentimiento', 'Falta el consentimiento de tratamiento de datos: lo acepta el cliente al entrar en su área, o regístralo en papel en Archivos → Datos y privacidad.', true);
 
-  const avisos = filas.filter(f => f.warn).length;
-  el.innerHTML = `<div class="est-head"><span class="dash-pill ${avisos ? 'warn' : 'ok'}"><i aria-hidden="true"></i>${avisos ? (avisos === 1 ? '1 cosa que mirar' : avisos + ' cosas que mirar') : 'Todo en orden'}</span></div>
-    <div class="est-grid">${filas.map(f => `<div class="est-row${f.warn ? ' warn' : ''}"><div class="est-k">${f.k}</div><div class="est-v">${sudEsc(f.t)}${f.acc || ''}</div></div>`).join('')}</div>`;
+  // Lo que hay que mirar sube a una banda en lo alto del Resumen; la tarjeta conserva el resto de filas
+  const aten = filas.filter(f => f.warn), resto = filas.filter(f => !f.warn), avisos = aten.length;
+  const band = document.getElementById('depAten');
+  if(band){
+    band.hidden = !avisos;
+    band.innerHTML = avisos ? `<div class="res-aten-t">${avisos === 1 ? '1 cosa que mirar' : avisos + ' cosas que mirar'}</div>` + aten.map(f => `<div class="res-aten-r"><span><b>${f.k}:</b>${sudEsc(f.t)}</span>${f.acc || ''}</div>`).join('') : '';
+  }
+  const fila = f => `<div class="est-row${f.warn ? ' warn' : ''}"><div class="est-k">${f.k}</div><div class="est-v">${sudEsc(f.t)}${f.acc || ''}</div></div>`;
+  el.innerHTML = `<div class="est-head"><span class="dash-pill ${avisos ? 'warn' : 'ok'}"><i aria-hidden="true"></i>${avisos ? (avisos === 1 ? '1 cosa que mirar, arriba' : avisos + ' cosas que mirar, arriba') : 'Todo en orden'}</span></div>
+    <div class="est-grid">${resto.map(fila).join('')}</div>`;
 }
 
 async function loadMediciones(depId){
@@ -11343,7 +11375,7 @@ const deleteHistorialRow = (rowId) => sb(`historial_deportista?id=eq.${rowId}`, 
 // error si no existen — un deportista sin antropometría simplemente devuelve un array vacío.
 const getAntropometriaSesiones = (depId) => sb(`antropometria_valoraciones?deportista_id=eq.${depId}&select=id,fecha`).catch(()=>[]);
 
-let _tlFiltro='todo', _tlEventos=[];
+let _tlFiltro=(function(){ try{ const k=(prefLeer().ficha||{}).tl; return ['todo','sesion','medicion','seguimiento','archivo','plan'].includes(k)?k:'todo'; }catch(e){ return 'todo'; } })(), _tlEventos=[], _tlQ='';
 const TL_FILTROS=[['todo','Todo'],['sesion','Sesiones'],['medicion','Mediciones'],['seguimiento','Seguimiento'],['archivo','Archivos'],['plan','Planes']];
 const TL_ICO={
   sesion:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
@@ -11393,22 +11425,36 @@ async function loadHistorial(depId){
   _tlEventos = ev.filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(e.fecha)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
   pintarTimeline(depId);
 }
-function tlFiltro(k,depId){ _tlFiltro=k; pintarTimeline(depId); }
-function pintarTimeline(depId){
+function tlFiltro(k,depId){ _tlFiltro=k; prefGuarda('ficha','tl',k); pintarTimeline(depId); }
+function tlBuscar(v,depId){ _tlQ=String(v||''); pintarTimeline(depId, true); }
+// Salta a la consulta más reciente: quita filtros y búsqueda y la resalta
+function tlUltimaConsulta(depId){
+  _tlFiltro='todo'; _tlQ=''; prefGuarda('ficha','tl','todo'); pintarTimeline(depId);
+  const it=document.querySelector('#histList .tl-item[data-cons="1"]'); if(!it) return;
+  it.scrollIntoView({block:'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  it.classList.add('tl-flash'); setTimeout(()=>it.classList.remove('tl-flash'),1800);
+}
+function pintarTimeline(depId, conservaFoco){
   const el=document.getElementById('histList'); if(!el) return;
-  const lista=_tlEventos.filter(e=>_tlFiltro==='todo'||e.tipo===_tlFiltro);
-  const chips=`<div class="tl-filtros" role="group" aria-label="Filtrar la línea de tiempo">${TL_FILTROS.map(([k,t])=>`<button type="button" class="tl-chip${k===_tlFiltro?' on':''}" aria-pressed="${k===_tlFiltro}" onclick="tlFiltro('${k}',${depId})">${t}</button>`).join('')}</div>`;
-  if(!lista.length){ el.innerHTML=chips+(_tlEventos.length?vacioHtml('search','Nada de este tipo todavía','Prueba con otro filtro.',null,true):vacioHtml('msg','Todavía no hay actividad','Registra una consulta, haz una valoración o activa el seguimiento semanal y aparecerá aquí.',{t:'Registrar consulta',f:`registrarConsulta(${depId})`},true)); return; }
-  let mes='', html='';
+  const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/<[^>]*>/g,' ');
+  const q=norm(_tlQ).trim();
+  const cuenta=k=>_tlEventos.filter(e=>k==='todo'||e.tipo===k).length;
+  const lista=_tlEventos.filter(e=>(_tlFiltro==='todo'||e.tipo===_tlFiltro)&&(!q||norm(e.t+' '+(e.s||'')).includes(q)));
+  const hayCons=_tlEventos.some(e=>e.tipo==='sesion');
+  const chips=`<div class="tl-filtros" role="group" aria-label="Filtrar la línea de tiempo">${TL_FILTROS.map(([k,t])=>`<button type="button" class="tl-chip${k===_tlFiltro?' on':''}" aria-pressed="${k===_tlFiltro}" onclick="tlFiltro('${k}',${depId})">${t}<span class="tl-n">${cuenta(k)}</span></button>`).join('')}</div>
+    <div class="tl-tools"><input type="search" class="inp tl-q" id="tlQ" placeholder="Buscar en la actividad…" aria-label="Buscar en la línea de tiempo" value="${sudEsc(_tlQ)}" oninput="tlBuscar(this.value,${depId})">${hayCons?`<button type="button" class="btn-soft sm" onclick="tlUltimaConsulta(${depId})">Ir a la última consulta</button>`:''}</div>`;
+  const fin=()=>{ if(conservaFoco){ const i=document.getElementById('tlQ'); if(i){ i.focus(); const n=i.value.length; try{ i.setSelectionRange(n,n); }catch(e){} } } };
+  if(!lista.length){ el.innerHTML=chips+(_tlEventos.length?vacioHtml('search',q?'Sin resultados':'Nada de este tipo todavía',q?'Prueba con otras palabras o quita el filtro.':'Prueba con otro filtro.',null,true):vacioHtml('msg','Todavía no hay actividad','Registra una consulta, haz una valoración o activa el seguimiento semanal y aparecerá aquí.',{t:'Registrar consulta',f:`registrarConsulta(${depId})`},true)); fin(); return; }
+  let mes='', html='', ultima=0;
   lista.forEach(e=>{
     const f=new Date(e.fecha+'T00:00:00'), m=f.toLocaleDateString('es-ES',{month:'long',year:'numeric'});
     if(m!==mes){ mes=m; html+=`<div class="tl-mes">${m.charAt(0).toUpperCase()+m.slice(1)}</div>`; }
     const fecha=f.toLocaleDateString('es-ES',{day:'numeric',month:'short'});
-    html+=`<div class="tl-item hist-item"><span class="tl-ico ${e.tipo}" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${TL_ICO[e.tipo]}</svg></span>
+    html+=`<div class="tl-item hist-item"${e.tipo==='sesion'&&!ultima?(ultima=1,' data-cons="1"'):''}><span class="tl-ico ${e.tipo}" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${TL_ICO[e.tipo]}</svg></span>
       <div class="tl-body"><div class="tl-t">${sudEsc(e.t)}</div>${e.s?`<div class="tl-s">${e.html?e.s:e.cons?consNotaHtml(e.s):sudEsc(e.s)}</div>`:''}</div>
       <span class="tl-f">${fecha}</span>${e.borrable?`<button class="tl-del" onclick="deleteHistorial(${e.id},${depId},this)" title="Eliminar" aria-label="Eliminar este registro"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button>`:''}</div>`;
   });
-  el.innerHTML=chips+html;
+  el.innerHTML=chips+html; fin();
 }
 
 function deleteHistorial(rowId, depId, btn){

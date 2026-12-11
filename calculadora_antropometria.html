@@ -145,6 +145,17 @@ button,a,[role=button],select,summary{-webkit-tap-highlight-color:transparent;to
 .client-head-name{margin:0 0 8px 0 !important;border:none !important;padding:0 !important;}
 .client-head-info .small-note{margin-top:4px;line-height:1.6;}
 .empty{color:var(--g400);font-style:italic;padding:20px 0;text-align:center;}
+/* Pantallas vacías y carga: mismo patrón que el panel (icono, explicación y, si hay acción, botón) */
+.vacio{display:flex;flex-direction:column;align-items:center;text-align:center;padding:2.2rem 1.25rem;gap:4px}
+.vacio.sm{padding:1.2rem .75rem}
+.vacio-ic{width:52px;height:52px;border-radius:50%;background:var(--t50);color:var(--t600);display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:22px}
+.vacio-t{margin:0;font-size:16px;font-weight:600;color:var(--g900);font-style:normal}
+.vacio-s{margin:0;font-size:13px;color:var(--g500);max-width:380px;line-height:1.55;font-style:normal}
+.vacio .btnbar{margin-top:12px;justify-content:center}
+.skel{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--g100) 25%,var(--bd) 50%,var(--g100) 75%);background-size:200% 100%;animation:skelSh 1.3s linear infinite;margin:10px 0}
+.skel.w80{width:80%}.skel.w60{width:60%}.skel.w40{width:40%}
+@keyframes skelSh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
 .measure-block{margin-bottom:18px;}
 .measure-block-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
 .measure-block-head .mi{width:30px;height:30px;border-radius:9px;background:var(--t50);color:var(--t600);display:flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 30px;}
@@ -975,6 +986,8 @@ function lastValoracion(client, beforeId){
 
 /* ---------------- UTILIDADES ---------------- */
 var ICONOS = {"plus": "<line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/>", "doc": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/>", "chart": "<line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\"/><line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\"/><line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\"/>", "trash": "<polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6l-1 14H6L5 6\"/><path d=\"M10 11v6M14 11v6\"/>", "edit": "<path d=\"M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z\"/>", "x": "<line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/>", "save": "<path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 13 7 13 7 21\"/><polyline points=\"7 3 7 8 15 8\"/>", "reset": "<polyline points=\"1 4 1 10 7 10\"/><path d=\"M3.51 15a9 9 0 1 0 2.13-9.36L1 10\"/>", "print": "<polyline points=\"6 9 6 2 18 2 18 9\"/><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/>", "scale": "<line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"21\"/><line x1=\"6\" y1=\"21\" x2=\"18\" y2=\"21\"/><path d=\"M3 9l3-5 3 5a3 3 0 0 1-6 0z\"/><path d=\"M15 9l3-5 3 5a3 3 0 0 1-6 0z\"/><line x1=\"6\" y1=\"4\" x2=\"18\" y2=\"4\"/>", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>", "clip": "<path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.2a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/>", "alert": "<path d=\"M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z\"/><line x1=\"12\" y1=\"9\" x2=\"12\" y2=\"13\"/><line x1=\"12\" y1=\"17\" x2=\"12.01\" y2=\"17\"/>"};
+function vacio(ico,t,sub,btn,peq){ return `<div class="vacio${peq?' sm':''}"><span class="vacio-ic" aria-hidden="true">${ic(ico)}</span><p class="vacio-t">${t}</p>${sub?`<p class="vacio-s">${sub}</p>`:''}${btn||''}</div>`; }
+function skelCarga(n){ return `<div class="card" role="status" aria-label="Cargando">${Array.from({length:n||4},(_,i)=>`<span class="skel ${['w80','w60','w40'][i%3]}"></span>`).join('')}</div>`; }
 function ic(n){ return '<svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONOS[n]||'')+'</svg>'; }
 
 function toast(msg){
@@ -1391,12 +1404,12 @@ document.addEventListener("DOMContentLoaded", async ()=>{
   });
   const root = document.getElementById("view-root");
   if(!(await authToken())) await pedirLogin(root);
-  root.innerHTML = `<div class="empty">Cargando clientes desde Supabase...</div>`;
+  root.innerHTML = skelCarga(5);
   try{
     await loadStateFromSupabase();
   }catch(e){
     console.error(e);
-    root.innerHTML = `<div class="card"><div class="empty"><span class="ic">${ic("alert")}</span> No se pudo conectar con Supabase. Comprueba tu conexion y recarga la pagina.</div></div>`;
+    root.innerHTML = `<div class="card">${vacio("alert","No se pudo conectar","Comprueba tu conexión y recarga la página.")}</div>`;
     return;
   }
   // ?c=<id> (desde la ficha del deportista en el panel): deja abierto a ese cliente
@@ -1438,7 +1451,7 @@ function viewClientes(){
       <button class="btn camel" id="btnNewClient"><span class="ic">${ic("plus")}</span> Nuevo cliente</button>
       <button class="btn ghost" id="btnImportClient"><span class="ic">${ic("doc")}</span> Importar cliente (PDF) <span class="unit-tag">beta</span></button>
     </div>
-    ${clients.length===0 ? `<div class="empty">Todavía no hay clientes. Crea el primero con "+ Nuevo cliente".</div>` : `
+    ${clients.length===0 ? `${vacio("plus","Todavía no hay clientes","Crea el primero con «Nuevo cliente», arriba.",null,true)}` : `
     <table id="clientTable">
       <thead><tr><th>Nombre</th><th>Deporte</th><th>Sexo</th><th>Valoraciones</th><th>Última</th><th></th></tr></thead>
       <tbody>${rows}</tbody>
@@ -1491,7 +1504,7 @@ function viewClienteDetalle(c){
     ${c.lesiones ? `<p class="small-note"><strong>Lesiones:</strong> ${esc(c.lesiones)}</p>` : ""}
     ${c.notas ? `<p class="small-note"><strong>Notas:</strong> ${esc(c.notas)}</p>` : ""}
     <h3 style="margin-top:14px;">Historial de valoraciones</h3>
-    ${vals.length===0 ? `<div class="empty">Sin valoraciones todavía. Pulsa "Nueva valoración" para crear la primera.</div>` : `
+    ${vals.length===0 ? `${vacio("ruler","Sin valoraciones todavía","Pulsa «Nueva valoración» para crear la primera.",null,true)}` : `
     <table class="hist-table">
       <thead><tr><th>Fecha</th><th>Peso</th><th>% Grasa</th><th>% Músculo</th><th>IMC</th><th></th></tr></thead>
       <tbody>${rows}</tbody>
@@ -2163,11 +2176,10 @@ function ensureDraft(client){
 function viewValoracion(){
   const allClients = STATE.clients.slice().sort((a,b)=>(a.nombre+a.apellidos).localeCompare(b.nombre+b.apellidos));
   if(allClients.length===0){
-    return `<h2>Nueva valoración</h2><div class="card"><div class="empty">Todavía no hay clientes. Crea uno primero en la pestaña "Clientes".</div></div>`;
+    return `<h2>Nueva valoración</h2><div class="card">${vacio("plus","Todavía no hay clientes","Crea uno primero en la pestaña «Clientes».")}</div>`;
   }
   if(!CURRENT_CLIENT_ID || !getClient(CURRENT_CLIENT_ID)){
-    return `<h2>Nueva valoración</h2><div class="card"><div class="empty">Elige un cliente en Clientes (botón "+ Valoración") para empezar una valoración.</div>
-      <div class="btnbar"><button class="btn camel" data-back>Ir a Clientes</button></div></div>`;
+    return `<h2>Nueva valoración</h2><div class="card">${vacio("ruler","Elige un cliente","En Clientes, pulsa «+ Valoración» para empezar una valoración.",'<div class="btnbar"><button class="btn camel" data-back>Ir a Clientes</button></div>')}</div>`;
   }
   const c = getClient(CURRENT_CLIENT_ID);
   const draft = ensureDraft(c);
@@ -2476,9 +2488,9 @@ function pickResultValoracion(c){
 
 function viewResultados(){
   const c = pickResultClient();
-  if(!c) return `<h2>Resultados</h2><div class="card"><div class="empty">Abre un cliente en Clientes y pulsa "Resultados" en una de sus valoraciones.</div><div class="btnbar"><button class="btn camel" data-back>Ir a Clientes</button></div></div>`;
+  if(!c) return `<h2>Resultados</h2><div class="card">${vacio("chart","Todavía no hay resultados que ver","Abre un cliente en Clientes y pulsa «Resultados» en una de sus valoraciones.",'<div class="btnbar"><button class="btn camel" data-back>Ir a Clientes</button></div>')}</div>`;
   const v = pickResultValoracion(c);
-  if(!v) return `<h2>Resultados</h2><div class="card"><div class="empty">${esc(c.nombre)} todavía no tiene valoraciones. Vuelve a Clientes y pulsa "+ Valoración".</div><div class="btnbar"><button class="btn camel" data-back>← Volver a ${esc(c.nombre)}</button></div></div>`;
+  if(!v) return `<h2>Resultados</h2><div class="card">${vacio("ruler",esc(c.nombre)+" todavía no tiene valoraciones","Vuelve a Clientes y pulsa «+ Valoración».",'<div class="btnbar"><button class="btn camel" data-back>← Volver a '+esc(c.nombre)+'</button></div>')}</div>`;
 
   const valores = valoresDesdeValoracion(v, c);
   const edad = edadDecimal(v.fecha, c.fechaNacimiento);
@@ -3221,7 +3233,7 @@ function drawCompPieChart(canvasId, title, slices){
    ============================================================ */
 function viewInforme(){
   const clients = STATE.clients.slice().sort((a,b)=>(a.nombre+a.apellidos).localeCompare(b.nombre+b.apellidos));
-  if(clients.length===0) return `<h2>Informe</h2><div class="card"><div class="empty">No hay clientes todavía.</div></div>`;
+  if(clients.length===0) return `<h2>Informe</h2><div class="card">${vacio("plus","No hay clientes todavía","Crea uno en la pestaña «Clientes» y aparecerá aquí.")}</div>`;
   const selClientId = CURRENT_CLIENT_ID || clients[0].id;
   const c = getClient(selClientId) || clients[0];
   const valOpts = c.valoraciones.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha))
