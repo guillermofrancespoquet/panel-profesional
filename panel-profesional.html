@@ -6602,7 +6602,10 @@ function renderFilesList(archivos, depId) {
         <button class="file-btn${f.visible_cliente?' on':''}" title="${f.visible_cliente?'Visible para el cliente (pulsa para ocultar)':'Mostrar al cliente'}" onclick="toggleVisibleCliente(${depId},${i})">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
-        <button class="file-btn" title="Ver / descargar" onclick="abrirArchivo(${depId},${i})">
+        <button class="file-btn" title="Descargar" aria-label="Descargar ${sudEsc(f.nombre)}" onclick="descargarArchivo(${depId},${i})">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button class="file-btn" title="Abrir en otra pestaña" aria-label="Abrir ${sudEsc(f.nombre)} en otra pestaña" onclick="abrirArchivo(${depId},${i})">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </button>
         <button class="file-btn del" title="Eliminar" onclick="deleteFile(${depId},${i})">
@@ -6679,6 +6682,27 @@ async function abrirArchivo(depId, index) {
   } catch (e) {
     if (w) w.close();
     toast('No se pudo abrir el archivo. Vuelve a intentarlo.',{tipo:'error'});
+  }
+}
+
+// Descarga directa: la URL firmada lleva ?download=<nombre> para que el servidor la sirva como adjunto y la página no cambie.
+async function descargarArchivo(depId, index) {
+  const d = deportistas.find(x => x.id == depId);
+  const f = d && (d.archivos || [])[index];
+  if (!f) return;
+  try {
+    const path = archivoPath(f);
+    if (!path) throw new Error('sin ruta');
+    const r = await authFetch(`${SURL}/storage/v1/object/sign/${STORAGE_BUCKET}/${path.split('/').map(encodeURIComponent).join('/')}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 300 })
+    });
+    const j = await r.json();
+    if (!r.ok || !j.signedURL) throw new Error('firma');
+    const a = document.createElement('a');
+    a.href = SURL + '/storage/v1' + j.signedURL + (j.signedURL.includes('?') ? '&' : '?') + 'download=' + encodeURIComponent(f.nombre || 'archivo');
+    a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) {
+    toast('No se pudo descargar el archivo. Vuelve a intentarlo.', {tipo:'error'});
   }
 }
 
