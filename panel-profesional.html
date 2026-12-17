@@ -8597,7 +8597,8 @@ function medPunto(r){
   const g = res.pct_grasa!=null ? +res.pct_grasa : null;
   const mg = res.masa_grasa_kg!=null ? +res.masa_grasa_kg : null;
   const nz = k => res[k]!=null && !isNaN(res[k]) ? +res[k] : null;
-  return { fecha:r.fecha, peso, grasa:g, masaGrasa:mg, musculo:nz('masa_muscular_kg'), sum6:nz('sum6'), sum8:nz('sum8'), modelo:res.modelo||null, tieneResumen:!!r.resumen };
+  const pc = res.perim_corr && typeof res.perim_corr==='object' ? res.perim_corr : null;
+  return { fecha:r.fecha, peso, grasa:g, masaGrasa:mg, musculo:nz('masa_muscular_kg'), sum6:nz('sum6'), sum8:nz('sum8'), modelo:res.modelo||null, tieneResumen:!!r.resumen, pcB:pc&&pc.brazo!=null?+pc.brazo:null, pcM:pc&&pc.muslo!=null?+pc.muslo:null, pcP:pc&&pc.pierna!=null?+pc.pierna:null };
 }
 
 // Botón secundario común de la ficha del deportista (icono + texto), con la misma forma en todas las cajas.
@@ -9299,20 +9300,30 @@ async function loadMediciones(depId){
     : 'El % de grasa aparecerá cuando abras la calculadora de antropometría una vez.';
   if(last.grasa!==null && last.modelo) nota += (nota?' ':'') + `% de grasa: ${last.modelo}; la masa grasa es ese % por el peso. Masa muscular: Lee (2000), a partir de los perímetros corregidos. Σ 6: tríceps, subescapular, supraespinal, abdominal, muslo y pierna.`;
   if(last.grasa!==null && last.sum6===null) nota += (nota?' ':'') + 'Los sumatorios y la masa muscular de valoraciones antiguas aparecerán cuando abras una vez la calculadora de antropometría.';
+  // Fútbol: el Σ6 y el Σ8 van primero y el Σ6 también como serie (es el indicador principal de seguimiento)
+  const dDep = deportistas.find(x => x.id == depId) || {};
+  const futbol = /futbol|soccer/.test(String(dDep.deporte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
+  const cPeso = stat('Peso',last.peso,'kg','peso',1), cGrasa = stat('% grasa',last.grasa,'%','grasa',1,'pts'), cMG = stat('Masa grasa',last.masaGrasa,'kg','masaGrasa',1),
+        cMus = stat('Masa muscular',last.musculo,'kg','musculo',1), c6 = stat('Σ 6 pliegues',last.sum6,'mm','sum6',1), c8 = stat('Σ 8 pliegues',last.sum8,'mm','sum8',1);
+  const tarjetas = futbol ? [cPeso, c6, c8, cGrasa, cMus, cMG] : [cPeso, cGrasa, cMG, cMus, c6, c8];
+  // Perímetros corregidos (cm) y aviso orientativo de masa magra: peso a la baja y 2 o más perímetros corregidos bajando ≥ 1 cm
+  let perim = '';
+  if(last.pcB!=null){
+    const par = [['Brazo',last.pcB,prev&&prev.pcB],['Muslo',last.pcM,prev&&prev.pcM],['Pierna',last.pcP,prev&&prev.pcP]];
+    const bajan = par.filter(x => x[2]!=null && (x[1]-x[2]) <= -1).length;
+    const pesoBaja = prev && last.peso!=null && prev.peso!=null && last.peso < prev.peso;
+    perim = `<p class="med-note" style="margin-top:12px;"><b>Perímetros corregidos:</b> ${par.map(x => `${x[0]} ${medNum(x[1],1)} cm${x[2]!=null ? ' (' + medSigned(x[1]-x[2],1) + ')' : ''}`).join(' · ')}.${pesoBaja && bajan>=2 ? ` <b>Conviene revisar:</b> el peso baja y ${bajan} perímetros corregidos han bajado 1 cm o más; puede ser pérdida de masa magra o error de medida (criterio orientativo).` : ''}</p>`;
+  }
   el.innerHTML = `
     <div class="med-head">
       <span class="med-date">Última valoración · ${new Date(last.fecha+'T00:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}</span>
       <span class="med-ago">${hace} · ${pts.length} en total</span>
     </div>
     <div class="med-stats">
-      ${stat('Peso',last.peso,'kg','peso',1)}
-      ${stat('% grasa',last.grasa,'%','grasa',1,'pts')}
-      ${stat('Masa grasa',last.masaGrasa,'kg','masaGrasa',1)}
-      ${stat('Masa muscular',last.musculo,'kg','musculo',1)}
-      ${stat('Σ 6 pliegues',last.sum6,'mm','sum6',1)}
-      ${stat('Σ 8 pliegues',last.sum8,'mm','sum8',1)}
+      ${tarjetas.join('')}
     </div>
-    ${pts.length>1 ? `<div class="med-series">${medSerie(pts,'peso','var(--t400)','Peso','kg')}${medSerie(pts,'grasa','var(--gold)','% grasa','%')}${medSerie(pts,'musculo','#6F8CB8','Masa muscular','kg')}</div>` : ''}
+    ${pts.length>1 ? `<div class="med-series">${medSerie(pts,'peso','var(--t400)','Peso','kg')}${futbol ? medSerie(pts,'sum6','var(--t400)','Σ 6 pliegues','mm') : ''}${medSerie(pts,'grasa','var(--gold)','% grasa','%')}${medSerie(pts,'musculo','#6F8CB8','Masa muscular','kg')}</div>` : ''}
+    ${perim}
     ${nota ? `<p class="med-note">${nota}</p>` : ''}
     <div class="med-actions">${btnSoft('Ver en antropometría',`abrirAntropometria(${depId})`,'chart')}</div>`;
   bioPintar(depId, true, bio);

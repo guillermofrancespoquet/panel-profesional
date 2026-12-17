@@ -819,6 +819,16 @@ const SIGMA8_POSICION_PERCENTILES = {
   "Delanteros":       [[15,43.2],[50,51.0],[85,66.8]]
 };
 
+// Yuhász modificada por Carter (1982), con Σ6 (tríceps, subescapular, supraespinal, abdominal, muslo y pierna):
+// %grasa = b·Σ6 + a. Coeficientes facilitados por el profesional. Si cambian, cambiarlos solo aquí.
+const YUHASZ_COEF = { H:{a:2.585, b:0.1051}, M:{a:3.580, b:0.1548} };
+// Rango orientativo del Σ6 en futbolistas, propuesto por el profesional. La media 52,18 mm es la del metaanálisis de Ajustes → Referencias. No son rangos óptimos.
+const SIGMA6_FUTBOL = { min:38, max:55, media:52.18 };
+function sigma6Estado(v){
+  if(v===null||v===undefined||isNaN(v)) return null;
+  return v<SIGMA6_FUTBOL.min ? "por debajo del rango orientativo" : (v>SIGMA6_FUTBOL.max ? "por encima del rango orientativo" : "dentro del rango orientativo");
+}
+
 // Clasifica un texto libre de "posición/prueba" en una de las 4 categorías de
 // las tablas de fútbol anteriores, o null si no se reconoce ninguna.
 function classifyFootballPosition(text){
@@ -868,15 +878,54 @@ function formatPercentileResult(res){
 // referencia de futbolistas (solo se muestra si el cliente juega al fútbol
 // y tiene los 8 pliegues completos). Ver también la sección "Referencias"
 // de Ajustes, de donde salen estas mismas tablas.
-function footballCompareCardHtml(client, R){
+function dSigno(x, dec, u){
+  if(x===null||x===undefined||isNaN(x)) return "—";
+  const t = fmt(Math.abs(x),dec);
+  return (x>0.0000001?"+":(x<-0.0000001?"−":"±")) + t + (u?" "+u:"");
+}
+// Perímetros corregidos (perímetro − π·pliegue/10): brazo relajado, muslo y pierna, con su área muscular y el
+// cambio frente a la valoración anterior. El aviso de masa magra es un criterio orientativo propio (peso a la
+// baja y dos o más perímetros corregidos bajando ≥ 1 cm); no es un diagnóstico.
+function perimCorrCardHtml(R, Rprev, pesoAct, pesoPrev){
+  const filas = [
+    ["Brazo relajado corregido", R.brazoCorr, Rprev&&Rprev.brazoCorr, R.areaMuscBrazo],
+    ["Muslo corregido", R.musloCorr, Rprev&&Rprev.musloCorr, R.areaMuscMuslo],
+    ["Pierna corregida", R.piernaCorr, Rprev&&Rprev.piernaCorr, R.areaMuscPierna]
+  ];
+  const bajan = filas.filter(f=>f[2]!=null && (f[1]-f[2])<=-1).length;
+  const pesoBaja = pesoAct!=null && pesoPrev!=null && (pesoAct-pesoPrev)<0;
+  const aviso = (pesoBaja && bajan>=2)
+    ? `<p class="small-note" style="margin-top:10px;color:var(--gold-dk,#7A5A38);"><strong>Conviene revisar:</strong> el peso baja y ${bajan} de los 3 perímetros corregidos han bajado 1 cm o más. Puede ser pérdida de masa magra, o error de medida; compáralo con la fuerza, el rendimiento y la siguiente valoración. Criterio orientativo propio, no diagnóstico.</p>` : "";
+  return `
+  <div class="card">
+    <h3 style="margin-top:0;">Perímetros corregidos (indicador de masa muscular)</h3>
+    <table>
+      <thead><tr><th>Perímetro</th><th>Valor</th><th>Cambio vs. anterior</th><th>Área muscular</th></tr></thead>
+      <tbody>${filas.map(f=>`<tr><td>${f[0]}</td><td>${fmt(f[1],1)} cm</td><td>${f[2]!=null?dSigno(f[1]-f[2],1,"cm"):"—"}</td><td>${fmt(f[3],1)} cm²</td></tr>`).join("")}</tbody>
+    </table>
+    <p class="small-note" style="margin-top:8px;">Perímetro − π · pliegue de esa zona / 10 (brazo relajado con el tríceps, muslo con el pliegue del muslo, pierna con el de la pantorrilla). Sirven para seguir la masa muscular sin que el pliegue la enmascare, por ejemplo al bajar peso. Los cambios de menos de 1 cm pueden estar dentro del error de medida.</p>
+    ${aviso}
+  </div>`;
+}
+
+function footballCompareCardHtml(client, R, Rprev, Rbase){
   if(!isFootballSport(client.deporte)) return "";
+  if(!R) return "";
   if(R.sum8===null || R.sum8===undefined || isNaN(R.sum8)) return "";
   const posKey = classifyFootballPosition(client.posicion);
   const espana = estimatePercentile(R.sum8, SIGMA8_ESPANA_PERCENTILES);
   const posicion = posKey ? estimatePercentile(R.sum8, SIGMA8_POSICION_PERCENTILES[posKey]) : null;
+  const est6 = sigma6Estado(R.sum6);
+  const dPrev6 = Rprev ? dSigno(R.sum6-Rprev.sum6,1,"mm") : "—";
+  const dBase6 = Rbase ? dSigno(R.sum6-Rbase.sum6,1,"mm") : "—";
   return `
   <div class="card">
-    <h3 style="margin-top:0;">Comparación con futbolistas (Σ8 ISAK)</h3>
+    <h3 style="margin-top:0;">Comparación con futbolistas (Σ6 y Σ8 ISAK)</h3>
+    <div class="grid cols2">
+      <div class="kpi"><div class="val">${fmt(R.sum6,1)} mm</div><div class="lbl">Σ6 · ${est6}</div></div>
+      <div class="kpi"><div class="val" style="font-size:15px;">${dPrev6} · ${dBase6}</div><div class="lbl">Σ6 vs. anterior · vs. primera valoración</div></div>
+    </div>
+    <p class="small-note" style="margin-top:6px;">Σ6 (tríceps, subescapular, supraespinal, abdominal, muslo y pierna). Rango orientativo ${SIGMA6_FUTBOL.min}–${SIGMA6_FUTBOL.max} mm y media de futbolistas profesionales ${fmt(SIGMA6_FUTBOL.media,2)} mm (metaanálisis citado en Ajustes → Referencias); ninguno es un valor óptimo. Cambios de pocos mm pueden estar dentro del error de medida: lo más útil es compararlo con el propio jugador.</p>
     <div class="grid ${posicion?"cols2":""}">
       <div class="kpi"><div class="val">${formatPercentileResult(espana)}</div><div class="lbl">vs. élite española (todas las posiciones)</div></div>
       ${posicion ? `<div class="kpi"><div class="val">${formatPercentileResult(posicion)}</div><div class="lbl">vs. ${posKey.toLowerCase()} (Serie A italiana)</div></div>` : ""}
@@ -1149,7 +1198,8 @@ function calcularResultados(valores, personal, edad){
   R.somY = 2*mesomorfia - (endomorfia+ectomorfia);
 
   // Composición corporal (modelo tetracompartimental)
-  const pctMasaGrasa = sexo==="Hombre" ? (3.64 + sum6*0.097) : (4.56 + sum6*0.143);
+  const yc = sexo==="Hombre" ? YUHASZ_COEF.H : YUHASZ_COEF.M;
+  const pctMasaGrasa = yc.a + sum6*yc.b;
   const nRossKerr = (sum6*(170.18/talla) - 116.41) / 34.79;
   const pesoGrasoRossKerr = ((nRossKerr*5.85)+25.6) / Math.pow(170.18/talla, 3);
   const pctTejidoAdiposo = pesoGrasoRossKerr/peso*100;
@@ -1194,10 +1244,14 @@ function calcularResultados(valores, personal, edad){
   // Modelo de %grasa "principal" a mostrar en el informe: Durnin & Womersley (1974) cuando hay
   // edad disponible (mejor validado, ajustado por edad, muestra amplia y diversa); si no hay edad
   // registrada, se recurre a Yuhász/Ross-Kerr (no requiere edad) como alternativa.
-  const grasaModeloPrimario = pctGrasaDW!==null ? "Durnin & Womersley (1974)" : "Yuhász / Ross-Kerr";
-  const pctGrasaPrimaria = pctGrasaDW!==null ? pctGrasaDW : pctMasaGrasa;
-  const pesoGrasoPrimario = pctGrasaDW!==null ? pesoGrasoDW : pesoGrasoYuhasz;
-  Object.assign(R, { grasaModeloPrimario, pctGrasaPrimaria, pesoGrasoPrimario });
+  // Perfil de fútbol (deporte del cliente = fútbol): el modelo principal es Yuhász-Carter (Σ6), que incluye
+  // abdominal, muslo y pierna; Durnin & Womersley pasa a ser el complementario.
+  const perfilFutbol = isFootballSport(personal && personal.deporte);
+  const usaDW = pctGrasaDW!==null && !perfilFutbol;
+  const grasaModeloPrimario = usaDW ? "Durnin & Womersley (1974)" : "Yuhász-Carter (Σ6)";
+  const pctGrasaPrimaria = usaDW ? pctGrasaDW : pctMasaGrasa;
+  const pesoGrasoPrimario = usaDW ? pesoGrasoDW : pesoGrasoYuhasz;
+  Object.assign(R, { grasaModeloPrimario, pctGrasaPrimaria, pesoGrasoPrimario, perfilFutbol, grasaPrimariaEsDW: usaDW });
 
   // Índices generales
   const imc = peso/Math.pow(talla/100,2);
@@ -1313,7 +1367,7 @@ function valoresDesdeValoracion(valoracion, client){
 
 // Resumen que se guarda con cada valoración (columna resumen de antropometria_valoraciones) para que
 // el Panel Profesional muestre peso y % de grasa sin duplicar aquí las fórmulas. El % de grasa es el
-// "primario" del informe: Durnin & Womersley si hay edad, Yuhász / Ross-Kerr si no. Si faltan datos
+// "primario" del informe: Durnin & Womersley si hay edad, Yuhász-Carter si no. Si faltan datos
 // del perfil (talla, diámetros...) no hay resultados y pct_grasa queda en null.
 function resumenValoracion(client, valoracion){
   const valores = valoresDesdeValoracion(valoracion, client);
@@ -1329,7 +1383,9 @@ function resumenValoracion(client, valoracion){
     // Sumatorios de pliegues y masa muscular (Lee 2000) para la ficha del panel
     sum6: R && Number.isFinite(R.sum6) ? r2(R.sum6) : null,
     sum8: R && Number.isFinite(R.sum8) ? r2(R.sum8) : null,
-    masa_muscular_kg: R && Number.isFinite(R.pesoMuscularLee) ? r2(R.pesoMuscularLee) : null
+    masa_muscular_kg: R && Number.isFinite(R.pesoMuscularLee) ? r2(R.pesoMuscularLee) : null,
+    // Perímetros corregidos (cm) para seguir la masa muscular en la ficha del panel
+    perim_corr: R && Number.isFinite(R.brazoCorr) ? { brazo: r2(R.brazoCorr), muslo: r2(R.musloCorr), pierna: r2(R.piernaCorr) } : null
   };
 }
 // Recalcula el resumen de todas las valoraciones y guarda solo las que cambian (valoraciones antiguas
@@ -2505,7 +2561,9 @@ function viewResultados(){
   const allVals = c.valoraciones.slice().sort((a,b)=>new Date(a.fecha)-new Date(b.fecha));
   const selectorOpts = allVals.map(vv=>`<option value="${vv.id}" ${vv.id==v.id?"selected":""}>${fmtDate(vv.fecha)}</option>`).join("");
 
-  const footballCompareHtml = footballCompareCardHtml(c, R);
+  const baseV = allVals.length>1 && allVals[0].id!=v.id ? allVals[0] : null;
+  const Rbase = baseV ? calcularResultados(valoresDesdeValoracion(baseV, c), c, edadDecimal(baseV.fecha, c.fechaNacimiento)) : null;
+  const footballCompareHtml = footballCompareCardHtml(c, R, Rprev, Rbase);
 
   if(!R){
     return `<button class="btn ghost sm no-print" data-back style="margin-bottom:12px;">← Volver a ${esc(c.nombre)}</button>
@@ -2562,10 +2620,11 @@ function viewResultados(){
   </div>
 
   <div class="card">
-    <h3 style="margin-top:0;">Otra estimación de % grasa (referencia)</h3>
-    <p class="small-note" style="margin-top:0;">El modelo principal del informe es <strong>${esc(R.grasaModeloPrimario)}</strong>. Yuhász/Ross-Kerr se muestra aquí como valor secundario de referencia, calculado a partir de la misma toma de pliegues.</p>
+    <h3 style="margin-top:0;">Estimaciones de % grasa</h3>
+    <p class="small-note" style="margin-top:0;">El modelo principal del informe es <strong>${esc(R.grasaModeloPrimario)}</strong>${R.perfilFutbol?" (perfil de fútbol: incluye abdominal, muslo y pierna). Durnin &amp; Womersley, de población general, queda como complementario":""}. Ambos salen de la misma toma de pliegues; no mezcles modelos al comparar valoraciones.</p>
     <table>
-      <tr><td>Yuhász / Ross-Kerr</td><td>${fmt(R.pctMasaGrasa,1)}%</td><td>${fmt(R.pesoGrasoYuhasz,2)} kg</td></tr>
+      <tr><td>Yuhász-Carter (Σ6)${R.grasaPrimariaEsDW?"":" · principal"}</td><td>${fmt(R.pctMasaGrasa,1)}%</td><td>${fmt(R.pesoGrasoYuhasz,2)} kg</td></tr>
+      ${R.pctGrasaDW!==null ? `<tr><td>Durnin &amp; Womersley (1974)${R.grasaPrimariaEsDW?" · principal":""}</td><td>${fmt(R.pctGrasaDW,1)}%</td><td>${fmt(R.pesoGrasoDW,2)} kg</td></tr>` : ""}
     </table>
   </div>
 
@@ -2578,6 +2637,8 @@ function viewResultados(){
   </div>
 
   ${footballCompareHtml}
+
+  ${perimCorrCardHtml(R, Rprev, valores.peso, prevValores ? prevValores.peso : null)}
 
   <div class="grid cols2">
     <div class="card">
@@ -2645,6 +2706,11 @@ function viewResultados(){
       <canvas id="evoFoldsChart" class="chart-wide" width="560" height="300"></canvas>
     </div>
   </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Evolución — perímetros corregidos (cambio en cm frente a la primera valoración)</h3>
+    <canvas id="evoPerimChart" class="chart-wide" width="900" height="300"></canvas>
+  </div>
   `;
 }
 
@@ -2691,6 +2757,14 @@ function wireResultados(){
   drawEvoMetricChart("evoFoldsChart", c, [
     { key:"sum6", label:"Σ 6 pliegues", color:"#1D9E75", get:R=>R.sum6 },
     { key:"sum8", label:"Σ 8 pliegues", color:"#B8956A", get:R=>R.sum8 }
+  ]);
+  // Variación frente a la primera valoración: así se ve el cambio de cada perímetro en la misma escala
+  const primera = c.valoraciones.slice().sort((a,b)=>new Date(a.fecha)-new Date(b.fecha))[0];
+  const R0 = primera ? calcularResultados(valoresDesdeValoracion(primera, c), c, edadDecimal(primera.fecha, c.fechaNacimiento)) : null;
+  if(R0) drawEvoMetricChart("evoPerimChart", c, [
+    { key:"brazo",  label:"Brazo relajado corr.", color:"#0F6E56", get:R=>R.brazoCorr - R0.brazoCorr },
+    { key:"muslo",  label:"Muslo corr.",          color:"#B8956A", get:R=>R.musloCorr - R0.musloCorr },
+    { key:"pierna", label:"Pierna corr.",         color:"#6F8CB8", get:R=>R.piernaCorr - R0.piernaCorr }
   ]);
   const prevV = lastValoracion(c, v.id);
   const prevValores = prevV ? valoresDesdeValoracion(prevV, c) : null;
@@ -3365,7 +3439,7 @@ function buildReportHtml(c, v){
       <table class="rep-table">
         <thead><tr><th>Variable</th><th>%</th><th>kg</th><th>Otros</th></tr></thead>
         <tbody>
-          <tr><td>Masa grasa (${esc(R.grasaModeloPrimario)})</td><td>${fmt(R.pctGrasaPrimaria,1)}%</td><td>${fmt(R.pesoGrasoPrimario,2)} kg</td><td rowspan="4" style="vertical-align:top;font-size:10px;color:var(--muted);">Área muscular transversal — Brazo: ${fmt(R.areaMuscBrazo,1)} cm² · Muslo: ${fmt(R.areaMuscMuslo,1)} cm² · Pierna: ${fmt(R.areaMuscPierna,1)} cm²</td></tr>
+          <tr><td>Masa grasa (${esc(R.grasaModeloPrimario)})</td><td>${fmt(R.pctGrasaPrimaria,1)}%</td><td>${fmt(R.pesoGrasoPrimario,2)} kg</td><td rowspan="4" style="vertical-align:top;font-size:10px;color:var(--muted);">Área muscular transversal — Brazo: ${fmt(R.areaMuscBrazo,1)} cm² · Muslo: ${fmt(R.areaMuscMuslo,1)} cm² · Pierna: ${fmt(R.areaMuscPierna,1)} cm².<br>Perímetros corregidos — Brazo: ${fmt(R.brazoCorr,1)} cm · Muslo: ${fmt(R.musloCorr,1)} cm · Pierna: ${fmt(R.piernaCorr,1)} cm</td></tr>
           <tr><td>Tejido adiposo (Ross-Kerr)</td><td>${fmt(R.pctTejidoAdiposo,1)}%</td><td>${fmt(R.pesoGrasoRossKerr,2)} kg</td></tr>
           <tr><td>Masa muscular (Lee)</td><td>${fmt(R.pctMasaMuscular,1)}%</td><td>${fmt(R.pesoMuscularLee,2)} kg</td></tr>
           <tr><td>Masa ósea (Rocha)</td><td>${fmt(R.pctMasaOsea,1)}%</td><td>${fmt(R.pesoOseoRocha,2)} kg</td></tr>
@@ -3606,8 +3680,9 @@ function viewAjustes(){
 
     <div class="section-title" style="margin-top:22px;">Referencias antropométricas para futbolistas masculinos</div>
     <p class="small-note" style="margin-top:0;">
-      Protocolo recomendado: Σ8 pliegues ISAK como variable principal; Durnin &amp; Womersley (1974) como
-      estimación complementaria del % de grasa.
+      Protocolo recomendado: Σ6 y Σ8 pliegues ISAK como variables principales. En el perfil de fútbol (deporte del
+      cliente = fútbol) el % de grasa principal es Yuhász-Carter (Σ6) y Durnin &amp; Womersley (1974) queda como
+      estimación complementaria. Para seguir la masa muscular, los perímetros corregidos (brazo, muslo y pierna).
     </p>
 
     <p style="font-size:13px;font-weight:700;margin:14px 0 4px 0;">1. Σ8 pliegues — futbolistas de élite por posición (Serie A italiana)</p>
@@ -3666,7 +3741,9 @@ function viewAjustes(){
       <thead><tr><th>Variable</th><th>Prioridad</th><th>Aplicación</th></tr></thead>
       <tbody>
         <tr><td>Σ8 ISAK (mm)</td><td>Principal</td><td>Seguimiento de adiposidad subcutánea y comparación con referencias de futbolistas.</td></tr>
-        <tr><td>Σ6 ISAK (mm)</td><td>Secundaria</td><td>Seguimiento práctico cuando se utiliza un protocolo de seis pliegues.</td></tr>
+        <tr><td>Σ6 ISAK (mm)</td><td>Principal en fútbol</td><td>Seguimiento práctico con seis pliegues. Rango orientativo 38–55 mm; no es un valor óptimo.</td></tr>
+        <tr><td>% grasa Yuhász (Σ6)</td><td>Principal en fútbol</td><td>Incluye abdominal, muslo y pierna. Ecuación de Yuhász modificada por Carter (1982).</td></tr>
+        <tr><td>Perímetros corregidos</td><td>Masa muscular</td><td>Brazo relajado, muslo y pierna corregidos por su pliegue: útil al bajar peso para vigilar la masa magra.</td></tr>
         <tr><td>% grasa Durnin &amp; Womersley</td><td>Complementaria</td><td>Estimación de % grasa; siempre identificar la ecuación utilizada.</td></tr>
         <tr><td>Cambio individual</td><td>Muy importante</td><td>Comparar al jugador consigo mismo a lo largo de la temporada.</td></tr>
       </tbody>
